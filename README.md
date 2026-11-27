@@ -18,7 +18,7 @@ All visible copy, names, dates, links and image paths live in `src/data/wedding.
 - `pritibhojDate` — the **single value** that moves the Pritibhoj (Dinner). The displayed day and both calendar links follow it.
 - `family.groomParents` — currently `Rajendra & Priti Chaudhari`.
 - `rsvp.number` — empty by default, so the WhatsApp button is hidden. Add a number to show it; the prefilled message is in `copy.rsvp.message`.
-- `audio.src` — empty by default. There is **no bundled music**; add an mp3 path to reveal the off-by-default toggle.
+- `audio.src` — `/audio/kudmayi.mp3`. The song starts when the envelope is tapped and is controlled by the music button on the right edge. To use a different track, replace `public/audio/kudmayi.mp3` (same name = no code change) and run `npm run build`.
 - `venue.mapsUrl` — Google Maps link used by **View Location**.
 - `images.*` — the deployed photo and ornament paths.
 

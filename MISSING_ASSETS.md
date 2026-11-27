@@ -28,11 +28,9 @@ The venue screen currently uses a parchment panel, the generated pavilion silhou
 - **Target size:** 1600 × 1000 px, landscape.
 - **Prompt:** “Warm evening photograph of an elegant Indian wedding lawn venue, cream and peach drapes, flower-lined aisle, soft golden festoon lighting, pavilion in the background, no people, no text, editorial wedding photography, 1600 × 1000.”
 
-### 4. Optional audio and RSVP
+### 4. Audio and RSVP
 
-These are not images and are intentionally disabled:
-
-- **Audio:** no track is bundled. Add a licensed instrumental mp3 path to `wedding.audio.src` in `src/data/wedding.ts` to reveal the off-by-default sound toggle.
+- **Audio:** the song lives at `public/audio/kudmayi.mp3`. It begins on the envelope tap and can be paused/resumed from the music button on the right. To swap the track, replace the mp3 at the same path and rebuild.
 - **RSVP:** add a WhatsApp number to `wedding.rsvp.number` to reveal the RSVP button. The prefilled message is already in the config.
 
 ## Generated assets already in the project
