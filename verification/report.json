@@ -1,0 +1,301 @@
+{
+  "passed": 59,
+  "total": 59,
+  "results": [
+    {
+      "name": "Envelope renders on load",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Tap-to-reveal copy is present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Skip target is at least 44px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "HTML language is English",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "No bundled audio",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Maroon opener background image exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Petal count on opener is 10",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Envelope sequence completes in 3–4.8s",
+      "ok": true,
+      "detail": "4180ms"
+    },
+    {
+      "name": "Hero names visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Hero date/place visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Hero eyebrow visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Great Vibes loaded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Alex Brush loaded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Script font applied to names",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Hero arch image loaded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Hero photo is framed, not full-screen",
+      "ok": true,
+      "detail": "326x408"
+    },
+    {
+      "name": "Scroll is 6–8 phone heights",
+      "ok": true,
+      "detail": "6.37 screens"
+    },
+    {
+      "name": "Invitation: bride parents",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Invitation: groom parents added",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Invitation: hosts",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Invitation: date plates",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Invitation: decorative line",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Invitation: parchment is visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Haldi date/time",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Wedding date/time",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Pritibhoj time",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Three event cards",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Aisle background loaded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "No countdown or gallery",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Google link uses UTC + Asia/Kolkata",
+      "ok": true,
+      "detail": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Haldi+%E2%80%94+Abhishek+%26+Rutika&dates=20261226T1030"
+    },
+    {
+      "name": "Google link has venue",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ICS start time is 4 PM IST",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ICS has one-day reminder",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ICS location",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ICS ends with VCALENDAR",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Venue name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Closing line",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Footer families",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Maps link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Hands photo loaded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "RSVP hidden without a number",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Hero petals count is 6 after opening",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "No horizontal overflow at 390px",
+      "ok": true,
+      "detail": "{\"scrollWidth\":390,\"innerWidth\":390}"
+    },
+    {
+      "name": "No Devanagari script in UI",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "No console errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "All visible tap targets are at least 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Every content image is under 250KB",
+      "ok": true,
+      "detail": "[{\"name\":\"hero-arch.webp\",\"kb\":38,\"ok\":true},{\"name\":\"hero-feet.webp\",\"kb\":25,\"ok\":true},{\"name\":\"aisle-drapes.webp\",\"kb\":162,\"ok\":true},{\"name\":\"hands-garland.webp\",\"kb\":102,\"ok\":true},{\"name\":\"maroon-pattern.webp\",\"kb\":9,\"ok\":true},{\"name\":\"temple-skyline.webp\",\"kb\":6,\"ok\":true}]"
+    },
+    {
+      "name": "OG title has names and date",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "OG cover configured",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "No horizontal overflow at 360px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "No page errors at 360px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "No horizontal overflow at 430px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "No page errors at 430px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Desktop uses the full page width",
+      "ok": true,
+      "detail": "1440px"
+    },
+    {
+      "name": "Desktop hero is a two-column composition",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Desktop celebration cards are in one row",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "No horizontal overflow at 1440px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Reduced-motion skip works",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Petals hidden on reduced motion",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
