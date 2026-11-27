@@ -1,6 +1,6 @@
 {
-  "passed": 59,
-  "total": 59,
+  "passed": 63,
+  "total": 63,
   "results": [
     {
       "name": "Envelope renders on load",
@@ -23,7 +23,7 @@
       "detail": ""
     },
     {
-      "name": "No bundled audio",
+      "name": "Instrumental audio is bundled",
       "ok": true,
       "detail": ""
     },
@@ -40,7 +40,27 @@
     {
       "name": "Envelope sequence completes in 3–4.8s",
       "ok": true,
-      "detail": "4180ms"
+      "detail": "3761ms"
+    },
+    {
+      "name": "Music starts after the envelope is tapped",
+      "ok": true,
+      "detail": "{\"paused\":false,\"hasSource\":true}"
+    },
+    {
+      "name": "Music toggle sits on the right edge",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Music toggle pauses the song",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Music toggle resumes the song",
+      "ok": true,
+      "detail": ""
     },
     {
       "name": "Hero names visible",
@@ -80,12 +100,12 @@
     {
       "name": "Hero photo is framed, not full-screen",
       "ok": true,
-      "detail": "326x408"
+      "detail": "330x413"
     },
     {
       "name": "Scroll is 6–8 phone heights",
       "ok": true,
-      "detail": "6.37 screens"
+      "detail": "6.63 screens"
     },
     {
       "name": "Invitation: bride parents",
