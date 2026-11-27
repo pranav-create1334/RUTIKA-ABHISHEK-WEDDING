@@ -66,7 +66,7 @@ try {
   check('Tap-to-reveal copy is present', (await page.getByText('tap to reveal').count()) === 1);
   check('Skip target is at least 44px', (await page.getByTestId('skip').boundingBox()).height >= 44);
   check('HTML language is English', (await page.locator('html').getAttribute('lang')) === 'en');
-  check('No bundled audio', (await page.locator('audio').count()) === 0);
+  check('Instrumental audio is bundled', (await page.locator('audio').count()) === 1);
   check('Maroon opener background image exists', (await page.locator('.maroon-pattern').first().count()) === 1);
   check('Petal count on opener is 10', (await page.locator('.petal').count()) === 10);
 
@@ -75,6 +75,19 @@ try {
   await page.getByTestId('hero').waitFor({ state: 'visible', timeout: 9000 });
   const openMs = Date.now() - start;
   check('Envelope sequence completes in 3–4.8s', openMs > 2800 && openMs < 4800, `${openMs}ms`);
+  const audioState = await page.evaluate(() => {
+    const el = document.querySelector('audio');
+    return el ? { paused: el.paused, hasSource: Boolean(el.currentSrc) } : null;
+  });
+  check('Music starts after the envelope is tapped', Boolean(audioState && !audioState.paused && audioState.hasSource), JSON.stringify(audioState));
+  check('Music toggle sits on the right edge', await page.getByTestId('audio-toggle').evaluate((el) => el.getBoundingClientRect().left > window.innerWidth / 2));
+  const musicToggle = page.getByTestId('audio-toggle');
+  await musicToggle.click();
+  await page.waitForTimeout(750);
+  check('Music toggle pauses the song', await page.evaluate(() => document.querySelector('audio')?.paused === true));
+  await musicToggle.click();
+  await page.waitForTimeout(300);
+  check('Music toggle resumes the song', await page.evaluate(() => document.querySelector('audio')?.paused === false));
   await page.waitForTimeout(1200);
   await page.screenshot({ path: resolve(shots, '01-hero-390.png') });
 
