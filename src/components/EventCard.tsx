@@ -26,7 +26,7 @@ export function EventCard({ event, index, onAdd }: EventCardProps) {
       className="group h-full"
     >
       <PaperPanel className="flex h-full flex-col items-center px-6 py-8 text-center transition-[transform,box-shadow] duration-500 ease-lux group-hover:-translate-y-1.5 group-hover:shadow-[0_34px_70px_-38px_rgba(26,4,12,.85)] sm:px-7">
-        <span className="caps text-[9px] tracking-[0.3em] text-gold/80">
+        <span className="caps text-[11px] font-semibold tracking-[0.26em] text-gold">
           {String(index + 1).padStart(2, '0')}
         </span>
         <span className="mt-2 h-px w-6 bg-gold/45" aria-hidden="true" />
@@ -43,15 +43,17 @@ export function EventCard({ event, index, onAdd }: EventCardProps) {
           {event.name}
         </h3>
         <GoldRule className="mx-auto mt-5 w-16" shimmer={false} />
-        <p className="caps mt-5 text-[10.5px] leading-relaxed text-charcoal/85">{event.when}</p>
-        <p className="mt-2 font-display text-[21px] leading-tight text-maroon sm:text-[22px]">
+        <p className="caps mt-5 text-[12px] font-semibold leading-relaxed text-charcoal/95">
+          {event.when}
+        </p>
+        <p className="mt-2 font-display text-[22px] font-semibold leading-tight text-maroon sm:text-[23px]">
           {event.time}
         </p>
         <button
           type="button"
           onClick={() => onAdd(event)}
           data-testid={`add-${event.id}`}
-          className="mt-auto flex min-h-[44px] items-center border-b border-gold/70 px-1 pt-6 text-[10px] uppercase tracking-[0.2em] text-maroon transition-colors duration-300 hover:border-charcoal hover:text-charcoal"
+          className="mt-auto flex min-h-[44px] items-center border-b border-gold/70 px-1 pt-6 text-[12px] font-semibold uppercase tracking-[0.16em] text-maroon transition-colors duration-300 hover:border-charcoal hover:text-charcoal"
         >
           {c.addToCalendar}
         </button>

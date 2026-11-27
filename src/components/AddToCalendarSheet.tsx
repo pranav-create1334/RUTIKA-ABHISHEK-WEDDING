@@ -80,9 +80,9 @@ export function AddToCalendarSheet({ event, onClose }: SheetProps) {
             <PaperPanel className="rounded-t-[20px] rounded-b-none border-b-0 px-7 pb-[max(28px,env(safe-area-inset-bottom))] pt-8">
               <div className="mx-auto mb-6 h-1 w-10 rounded-full bg-gold/50" aria-hidden="true" />
               <div className="text-center">
-                <p className="caps text-[10px] text-charcoal/75">{c.title}</p>
+                <p className="caps text-[12px] font-semibold text-charcoal/90">{c.title}</p>
                 <h3 className="script mt-2 text-[40px] leading-none text-maroon">{event.name}</h3>
-                <p className="caps mt-3 text-[10px] text-charcoal/70">
+                <p className="caps mt-3 text-[12px] font-semibold text-charcoal/90">
                   {event.when} · {event.time}
                 </p>
               </div>
@@ -107,13 +107,13 @@ export function AddToCalendarSheet({ event, onClose }: SheetProps) {
                 </button>
               </div>
 
-              <p className="mt-5 text-center text-[11px] italic text-charcoal/75">{c.note}</p>
+              <p className="mt-5 text-center text-[13px] font-medium italic text-charcoal/90">{c.note}</p>
 
               <button
                 type="button"
                 onClick={onClose}
                 data-testid="calendar-close"
-                className="caps mt-3 flex min-h-[44px] w-full items-center justify-center text-[10px] text-charcoal/80"
+                className="caps mt-3 flex min-h-[44px] w-full items-center justify-center text-[12px] font-semibold text-charcoal/90"
               >
                 {c.close}
               </button>

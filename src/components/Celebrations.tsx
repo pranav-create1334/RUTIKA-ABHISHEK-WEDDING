@@ -73,7 +73,7 @@ export function Celebrations({
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
         >
-          <p className="caps text-[11px] text-cream/80">{c.eyebrow}</p>
+          <p className="caps text-[12px] font-semibold text-cream/90">{c.eyebrow}</p>
           <h2 className="script mt-2 text-balance text-[54px] leading-none text-cream [text-shadow:0_2px_24px_rgba(26,4,12,.65)] sm:text-[64px]">
             {c.title}
           </h2>
