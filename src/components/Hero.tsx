@@ -87,7 +87,7 @@ export function Hero() {
           </m.div>
 
           <m.p
-            className="caps mt-4 text-[11px] leading-relaxed text-cream/80"
+            className="caps mt-4 text-[12px] font-semibold leading-relaxed text-cream/90"
             initial={reduced ? undefined : { opacity: 0, y: 14 }}
             animate={reduced ? undefined : { opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: EASE, delay: 0.25 }}
@@ -117,7 +117,7 @@ export function Hero() {
             transition={{ duration: 0.8, ease: EASE, delay: 0.75 }}
           >
             <span className="h-px w-7 bg-gold/80 lg:w-9" aria-hidden="true" />
-            <p className="caps whitespace-nowrap text-[12px] leading-relaxed text-cream/90">
+            <p className="caps whitespace-nowrap text-[13px] font-semibold leading-relaxed text-cream">
               {c.date}
             </p>
             <span className="h-px w-7 bg-gold/80 lg:w-9" aria-hidden="true" />
@@ -129,7 +129,7 @@ export function Hero() {
           >
             <span className="scroll-cue block h-9 w-px bg-gradient-to-b from-gold to-transparent" />
             <span className="h-1.5 w-1.5 rotate-45 border border-gold/80" />
-            <span className="caps text-[10px] text-cream/75">{c.scroll}</span>
+            <span className="caps text-[11px] font-semibold text-cream/85">{c.scroll}</span>
           </div>
         </div>
 
@@ -158,13 +158,16 @@ export function Hero() {
               />
             </m.div>
 
+            {/* Centred A & R emblem, styled like the closing SEE YOU THERE seal. */}
             <m.div
-              className="absolute bottom-0 left-1/2 z-20 -translate-x-1/2 translate-y-1/2"
+              className="absolute inset-x-0 top-1/2 z-20 flex -translate-y-1/2 items-center justify-center gap-4"
               initial={reduced ? undefined : { opacity: 0, scale: 0.82 }}
               animate={reduced ? undefined : { opacity: 1, scale: 1 }}
               transition={{ duration: 0.7, ease: EASE, delay: 1.05 }}
             >
+              <span className="h-px w-8 bg-gold/60 sm:w-12" aria-hidden="true" />
               <MonogramSeal />
+              <span className="h-px w-8 bg-gold/60 sm:w-12" aria-hidden="true" />
             </m.div>
           </div>
         </div>
