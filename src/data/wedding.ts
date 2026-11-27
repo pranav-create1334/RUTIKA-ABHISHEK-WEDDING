@@ -167,8 +167,9 @@ const copy = {
     message: `Hello! We're delighted to celebrate the wedding of ${names.bride} and ${names.groom} on 27 December 2026 at ${venue.name}. Looking forward to it!`,
   },
   audio: {
-    on: 'Turn sound on',
-    off: 'Turn sound off',
+    title: 'Kudmayi',
+    on: 'Pause Kudmayi',
+    off: 'Play Kudmayi',
     onState: 'On',
     offState: 'Off',
   },
@@ -200,9 +201,9 @@ export const wedding = {
     number: '',
     message: copy.rsvp.message,
   },
-  /** Leave empty to hide the optional audio toggle. No audio is bundled. */
+  /** Kudmayi track supplied in public/audio; change the path to swap the song. */
   audio: {
-    src: '',
+    src: '/audio/kudmayi.mp3',
   },
 };
 
