@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { wedding } from '../data/wedding';
+import { playMusic } from '../lib/music';
 import { GoldRule, TempleSkyline } from './Ornaments';
 import { Petals } from './Petals';
 import { KalashCoconut, MangoToran, MarigoldString, Diya } from './WeddingMotifs';
@@ -25,19 +26,22 @@ export function EnvelopeOpener({ onOpen, onPrepare }: OpenerProps) {
 
   const open = () => {
     if (phase !== 'idle') return;
+    // Start the music inside the user gesture so mobile autoplay allows it.
+    playMusic();
     onPrepare();
     if (reduced) {
       onOpen();
       return;
     }
     setPhase('seal');
-    timers.current.push(window.setTimeout(() => setPhase('flap'), 400));
-    timers.current.push(window.setTimeout(() => setPhase('card'), 1500));
-    timers.current.push(window.setTimeout(() => setPhase('leaving'), 2600));
-    timers.current.push(window.setTimeout(onOpen, 3450));
+    timers.current.push(window.setTimeout(() => setPhase('flap'), 340));
+    timers.current.push(window.setTimeout(() => setPhase('card'), 1250));
+    timers.current.push(window.setTimeout(() => setPhase('leaving'), 2150));
+    timers.current.push(window.setTimeout(onOpen, 2950));
   };
 
   const skip = () => {
+    playMusic();
     timers.current.forEach(window.clearTimeout);
     onPrepare();
     onOpen();
@@ -70,7 +74,7 @@ export function EnvelopeOpener({ onOpen, onPrepare }: OpenerProps) {
       <Petals count={10} className="z-[1]" />
 
       <div className="absolute inset-x-0 top-[max(40px,env(safe-area-inset-top))] z-10 flex flex-col items-center gap-3">
-        <p className="caps text-center text-[10px] text-cream/75">{c.eyebrow}</p>
+        <p className="caps text-center text-[11px] font-semibold text-cream/85">{c.eyebrow}</p>
         <GoldRule className="w-20" />
       </div>
 
@@ -90,9 +94,9 @@ export function EnvelopeOpener({ onOpen, onPrepare }: OpenerProps) {
               }}
               data-testid="invitation-card"
             >
-              <span className="caps text-[10px] text-charcoal/80">{c.cardLine}</span>
+              <span className="caps text-[11px] font-semibold text-charcoal/90">{c.cardLine}</span>
               <span className="name-script text-[42px] leading-[1.05] text-maroon">{c.cardNames}</span>
-              <span className="caps text-[10px] text-charcoal/80">{c.cardDate}</span>
+              <span className="caps text-[11px] font-semibold text-charcoal/90">{c.cardDate}</span>
               <span className="mt-1 h-px w-16 bg-gold/70" aria-hidden="true" />
             </div>
 
@@ -204,7 +208,7 @@ export function EnvelopeOpener({ onOpen, onPrepare }: OpenerProps) {
           </p>
           <div className="flex items-center gap-3">
             <span className="h-px w-7 bg-gold/50" aria-hidden="true" />
-            <p className="caps text-[10px] tracking-[0.18em] text-cream/70">{c.dateLine}</p>
+            <p className="caps text-[11px] font-semibold tracking-[0.16em] text-cream/85">{c.dateLine}</p>
             <span className="h-px w-7 bg-gold/50" aria-hidden="true" />
           </div>
         </div>
@@ -214,7 +218,7 @@ export function EnvelopeOpener({ onOpen, onPrepare }: OpenerProps) {
         type="button"
         onClick={skip}
         data-testid="skip"
-        className="caps absolute bottom-[max(30px,env(safe-area-inset-bottom))] left-6 z-20 min-h-[44px] px-2 text-[10px] text-cream/80 underline decoration-gold/60 underline-offset-4"
+        className="caps absolute bottom-[max(30px,env(safe-area-inset-bottom))] left-6 z-20 min-h-[44px] px-2 text-[11px] font-semibold text-cream/90 underline decoration-gold/60 underline-offset-4"
       >
         {c.skip}
       </button>
