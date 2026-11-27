@@ -1,9 +1,9 @@
 import { useRef } from 'react';
-import { m, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { m, useReducedMotion, useScroll, useTransform, type Variants } from 'framer-motion';
 import { wedding } from '../data/wedding';
 import { whatsappUrl } from '../lib/calendar';
 import { ArrowRight, VenuePin } from './LineIcons';
-import { GoldRule, LotusWatermark } from './Ornaments';
+import { GoldRule, LotusWatermark, MonogramSeal } from './Ornaments';
 import { PaperPanel } from './PaperPanel';
 import {
   Diya,
@@ -11,12 +11,20 @@ import {
   KalashCoconut,
   MangoToran,
   MarigoldString,
-  SacredFire,
-  WeddingKnot,
 } from './WeddingMotifs';
 
 const c = wedding.copy.venue;
 const EASE = [0.22, 1, 0.36, 1] as const;
+
+const STAGGER: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.12, delayChildren: 0.05 } },
+};
+
+const RISE: Variants = {
+  hidden: { opacity: 0, y: 22 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.85, ease: EASE } },
+};
 
 export function VenueClose() {
   const ref = useRef<HTMLElement>(null);
@@ -119,7 +127,7 @@ export function VenueClose() {
               <span className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-gold/50 bg-ivory/55 text-maroon shadow-[inset_0_0_0_4px_rgba(251,243,226,.55)]">
                 <VenuePin className="h-6 w-6" />
               </span>
-              <p className="caps mt-4 text-[10px] text-charcoal/75">{c.eyebrow}</p>
+              <p className="caps mt-4 text-[12px] font-semibold text-charcoal/85">{c.eyebrow}</p>
               <img
                 src={wedding.images.lotusDivider}
                 alt=""
@@ -129,13 +137,13 @@ export function VenueClose() {
               <h2 className="mt-5 text-balance font-display text-[30px] italic leading-tight text-maroon sm:text-[46px]">
                 {c.name}
               </h2>
-              <p className="caps mt-3 text-[10px] text-charcoal/70">{c.region}</p>
+              <p className="caps mt-3 text-[12px] font-semibold text-charcoal/85">{c.region}</p>
               <a
                 href={wedding.venue.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="view-location"
-                className="group mt-7 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-maroon px-8 text-[10px] uppercase tracking-[0.22em] text-cream shadow-[0_16px_30px_-16px_rgba(74,10,32,.9)] ring-1 ring-gold/0 transition-[transform,box-shadow,ring-color] duration-300 hover:scale-[1.02] hover:ring-gold/50"
+                className="group mt-7 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-maroon px-8 text-[12px] font-semibold uppercase tracking-[0.18em] text-cream shadow-[0_16px_30px_-16px_rgba(74,10,32,.9)] ring-1 ring-gold/0 transition-[transform,box-shadow,ring-color] duration-300 hover:scale-[1.02] hover:ring-gold/50"
               >
                 {c.button}
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
@@ -168,41 +176,62 @@ export function VenueClose() {
 
         <div className="relative z-10 mx-auto -mt-24 flex min-h-[70svh] w-full max-w-content flex-col justify-center px-5 pb-20 text-center lg:-mt-32 lg:pb-24">
           <m.div
-            initial={reduced ? undefined : { opacity: 0, y: 22 }}
-            whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
+            variants={STAGGER}
+            initial={reduced ? undefined : 'hidden'}
+            whileInView={reduced ? undefined : 'show'}
             viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.85, ease: EASE }}
           >
+            {/* Centred emblem sits directly above the SEE YOU THERE headline. */}
             <m.div
-              className="mb-2 flex items-center justify-center gap-4"
+              variants={RISE}
+              className="mb-4 flex items-center justify-center gap-4"
               style={reduced ? undefined : { y: fireY }}
             >
-              <SacredFire className="h-12 w-12 text-maroon" />
-              <WeddingKnot className="h-8 w-12 text-gold" />
+              <span className="h-px w-8 bg-gold/60 sm:w-12" aria-hidden="true" />
+              <MonogramSeal className="scale-90 sm:scale-100" />
+              <span className="h-px w-8 bg-gold/60 sm:w-12" aria-hidden="true" />
             </m.div>
-            <p className="caps text-[10px] text-charcoal/80">{c.closingEyebrow}</p>
-            <p className="mt-4 text-balance font-display text-[26px] italic leading-snug text-charcoal sm:text-[31px]">
+
+            <m.p
+              variants={RISE}
+              className="caps text-[13px] font-semibold tracking-[0.26em] text-maroon sm:text-[15px]"
+            >
+              {c.closingEyebrow}
+            </m.p>
+
+            <m.p
+              variants={RISE}
+              className="mt-4 text-balance font-display text-[29px] font-medium italic leading-snug text-charcoal sm:text-[38px]"
+            >
               {c.closing}
-            </p>
-            <GoldRule className="mx-auto mt-4 w-20" shimmer={false} />
-            <p className="name-script mt-3 text-[58px] leading-[0.95] text-maroon sm:text-[68px]">
-              {c.names}
-            </p>
+            </m.p>
+
+            <m.div variants={RISE}>
+              <GoldRule className="mx-auto mt-4 w-20" shimmer={false} />
+              <p className="name-script mt-3 text-[64px] leading-[0.95] text-maroon sm:text-[76px]">
+                {c.names}
+              </p>
+            </m.div>
 
             {wedding.rsvp.number && (
-              <a
+              <m.a
+                variants={RISE}
                 href={whatsappUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="rsvp"
-                className="caps mt-7 inline-flex min-h-[44px] items-center border-b border-gold/70 px-1 text-[10px] text-maroon"
+                className="caps mt-7 inline-flex min-h-[44px] items-center border-b border-gold/70 px-1 text-[12px] font-semibold text-maroon"
               >
                 {wedding.copy.rsvp.label}
-              </a>
+              </m.a>
             )}
 
-            <div className="mx-auto mt-9 h-px w-20 bg-gold/60" aria-hidden="true" />
-            <p className="caps mt-6 text-[10px] leading-relaxed text-charcoal/80">{c.footer}</p>
+            <m.div variants={RISE}>
+              <div className="mx-auto mt-9 h-px w-20 bg-gold/60" aria-hidden="true" />
+              <p className="caps mt-6 text-[12px] font-semibold leading-relaxed text-charcoal/95 sm:text-[13px]">
+                {c.footer}
+              </p>
+            </m.div>
           </m.div>
         </div>
       </div>
@@ -223,7 +252,7 @@ export function VenueClose() {
         <div className="text-center">
           <p className="name-script text-[31px] leading-none text-cream">{wedding.names.monogram}</p>
           <span className="mx-auto my-2 block h-1 w-1 rotate-45 border border-gold/60" aria-hidden="true" />
-          <p className="caps text-[9px] text-cream/75">{wedding.date.display}</p>
+          <p className="caps text-[11px] font-semibold text-cream/90">{wedding.date.display}</p>
         </div>
       </div>
     </section>
