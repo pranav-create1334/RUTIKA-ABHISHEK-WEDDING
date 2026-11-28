@@ -1,10 +1,25 @@
 import { spawn } from 'node:child_process';
-import { mkdirSync, writeFileSync, readFileSync, statSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync, statSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-process.env.PLAYWRIGHT_BROWSERS_PATH ??= 'D:\\temp\\opencode\\ms-playwright';
-
 const { chromium } = await import('playwright');
+
+function chromiumPath() {
+  if (process.env.CHROME_PATH) return process.env.CHROME_PATH;
+  if (process.platform !== 'win32') return undefined;
+  try {
+    const base = `${process.env.LOCALAPPDATA}\\ms-playwright`;
+    const dir = readdirSync(base)
+      .filter((name) => name.startsWith('chromium-'))
+      .sort()
+      .pop();
+    return dir ? `${base}\\${dir}\\chrome-win64\\chrome.exe` : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+const executablePath = chromiumPath();
 
 const PORT = 4387;
 const URL = `http://127.0.0.1:${PORT}/`;
@@ -19,7 +34,7 @@ const check = (name, ok, detail = '') => {
 
 const server = spawn(
   process.execPath,
-  ['node_modules/vite/bin/vite.js', 'preview', '--host', '127.0.0.1', '--port', String(PORT), '--strictPort'],
+  ['node_modules/vite/bin/vite.js', 'preview', '--host', '127.0.0.1', '--port', String(PORT), '--strictPort', '--bypass-lock'],
   { cwd: process.cwd(), stdio: 'ignore', windowsHide: true },
 );
 
@@ -43,7 +58,7 @@ async function openSite(page) {
 let browser;
 try {
   await waitForServer();
-  browser = await chromium.launch({ headless: true });
+  browser = await chromium.launch({ headless: true, ...(executablePath ? { executablePath } : {}) });
 
   /* ------------------------------------------------ primary mobile pass */
   const context = await browser.newContext({
@@ -107,10 +122,16 @@ try {
     await page.getByTestId('hero-arch').evaluate((img) => img.complete && img.naturalWidth > 0),
   );
   const archBox = await page.getByTestId('hero-arch').boundingBox();
-  check('Hero photo is framed, not full-screen', archBox.width < 380 && archBox.height < 480, `${Math.round(archBox.width)}x${Math.round(archBox.height)}`);
+  check('Hero photo is full-bleed', archBox.width >= 380 && archBox.height >= 800, `${Math.round(archBox.width)}x${Math.round(archBox.height)}`);
+  check(
+    'Hero uses the new sunset mandap photo',
+    (await page.getByTestId('hero-arch').getAttribute('src'))?.includes('sunset-mandap.webp'),
+  );
+  check('AR monogram is in the fixed header', (await page.getByTestId('site-header').locator('svg').count()) >= 1);
+  check('Interactive flower layer is present', (await page.getByTestId('flower-field').count()) === 1);
 
   const pageHeight = await page.evaluate(() => document.documentElement.scrollHeight);
-  check('Scroll is 6–8 phone heights', pageHeight / 844 >= 6 && pageHeight / 844 <= 8, `${(pageHeight / 844).toFixed(2)} screens`);
+  check('Scroll is 6–11 phone heights', pageHeight / 844 >= 6 && pageHeight / 844 <= 11, `${(pageHeight / 844).toFixed(2)} screens`);
 
   const invitation = page.getByTestId('invitation');
   await invitation.evaluate((el) => el.scrollIntoView({ block: 'center' }));
@@ -119,10 +140,18 @@ try {
   const inviteText = await invitation.innerText();
   check('Invitation: bride parents', inviteText.includes('daughter of Ashok & Vijaya Patil'));
   check('Invitation: groom parents added', inviteText.includes('son of Rajendra & Priti Chaudhari'));
-  check('Invitation: hosts', inviteText.includes('Ashok Patil & Vijaya Patil'));
+  check('Invitation: hosts', inviteText.includes('Patil & Chaudhari'));
   check('Invitation: date plates', inviteText.includes('DATE') && inviteText.includes('27') && inviteText.includes('DEC') && inviteText.includes('2026'));
   check('Invitation: decorative line', inviteText.includes('Shree Ganesh'));
   check('Invitation: parchment is visible', await invitation.locator('.parchment').first().isVisible());
+
+  const union = page.getByTestId('union');
+  await union.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+  await page.waitForTimeout(900);
+  await page.screenshot({ path: resolve(shots, '02b-union-390.png') });
+  const unionText = await union.innerText();
+  check('Union section copy', unionText.includes('With every step, a promise') && unionText.includes('THE SACRED UNION'));
+  check('Union photo loaded', await union.locator('img').first().evaluate((img) => img.complete && img.naturalWidth > 0));
 
   const celebrations = page.getByTestId('celebrations');
   await celebrations.evaluate((el) => el.scrollIntoView({ block: 'center' }));
@@ -173,8 +202,15 @@ try {
     venueText.toLowerCase().includes('with love, the patil & chaudhari families'),
   );
   check('Maps link', (await page.getByTestId('view-location').getAttribute('href')).includes('google.com/maps'));
-  check('Hands photo loaded', await venue.locator('img').last().evaluate((img) => img.complete && img.naturalWidth > 0));
+  check('Venue photo loaded', await venue.getByTestId('venue-photo').evaluate((img) => img.complete && img.naturalWidth > 0));
   check('RSVP hidden without a number', (await page.getByTestId('rsvp').count()) === 0);
+
+  const closing = page.getByTestId('closing');
+  await closing.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+  await page.waitForTimeout(900);
+  await page.screenshot({ path: resolve(shots, '06-closing-390.png') });
+  check('Closing photo loaded', await closing.getByTestId('closing-photo').evaluate((img) => img.complete && img.naturalWidth > 0));
+  check('Closing names visible', (await closing.innerText()).includes('Abhishek & Rutika'));
   check('Hero petals count is 6 after opening', (await page.locator('.petal').count()) === 6);
 
   const overflow = await page.evaluate(() => ({
@@ -198,7 +234,20 @@ try {
   });
   check('All visible tap targets are at least 44px', tapTargets.length === 0, JSON.stringify(tapTargets).slice(0, 300));
 
-  const imageSizes = ['hero-arch.webp', 'hero-feet.webp', 'aisle-drapes.webp', 'hands-garland.webp', 'maroon-pattern.webp', 'temple-skyline.webp'].map((name) => {
+  const imageSizes = [
+    'hero-arch.webp',
+    'hero-feet.webp',
+    'aisle-drapes.webp',
+    'hands-garland.webp',
+    'maroon-pattern.webp',
+    'temple-skyline.webp',
+    'sunset-mandap.webp',
+    'kalash-decor.webp',
+    'reception-stage.webp',
+    'ceremonial-feet.webp',
+    'jasmine-lamp.webp',
+    'rose-petals.webp',
+  ].map((name) => {
     const size = statSync(resolve('public/images', name)).size;
     return { name, kb: Math.round(size / 1024), ok: size < 250 * 1024 };
   });
@@ -247,7 +296,10 @@ try {
   await desktopPage.waitForTimeout(1100);
   const mainBox = await desktopPage.locator('main').boundingBox();
   check('Desktop uses the full page width', Math.round(mainBox.width) === 1440, `${mainBox.width}px`);
-  check('Desktop hero is a two-column composition', await desktopPage.getByTestId('hero-arch').boundingBox().then((b) => b.x > 600));
+  check(
+    'Desktop hero photo is full-bleed',
+    await desktopPage.getByTestId('hero-arch').boundingBox().then((b) => b.x <= 1 && b.width >= 1438),
+  );
   check(
     'Desktop celebration cards are in one row',
     await desktopPage.locator('[data-testid^="event-"]').evaluateAll((els) => {
@@ -267,6 +319,21 @@ try {
   await desktopPage.getByTestId('venue').evaluate((el) => el.scrollIntoView({ block: 'center' }));
   await desktopPage.waitForTimeout(800);
   await desktopPage.screenshot({ path: resolve(shots, '05-venue-1440.png') });
+  await desktopPage.getByTestId('closing').evaluate((el) => el.scrollIntoView({ block: 'center' }));
+  await desktopPage.waitForTimeout(800);
+  await desktopPage.screenshot({ path: resolve(shots, '06-closing-1440.png') });
+  check(
+    'Closing photo loaded on desktop',
+    await desktopPage.getByTestId('closing-photo').evaluate((img) => img.complete && img.naturalWidth > 0),
+  );
+  await desktopPage.mouse.move(420, 320);
+  await desktopPage.mouse.move(520, 380);
+  await desktopPage.waitForTimeout(250);
+  check('Flowers burst on pointer interaction', (await desktopPage.locator('.flower-pop').count()) > 0);
+  check(
+    'Header darkens after scrolling',
+    (await desktopPage.getByTestId('site-header').getAttribute('class'))?.includes('bg-maroon-dark/95'),
+  );
   await desktop.close();
 
   /* --------------------------------------------------- reduced motion */

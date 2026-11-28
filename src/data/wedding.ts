@@ -13,12 +13,12 @@ const names = {
   groomFirst: 'Abhishek',
   brideFirst: 'Rutika',
   couple: 'Abhishek & Rutika',
-  monogram: 'A & R',
+  monogram: 'AR',
 } as const;
 
 const family = {
   /** The invitation is extended by the bride's parents. */
-  invitedBy: 'Ashok Patil & Vijaya Patil',
+  invitedBy: 'Patil & Chaudhari',
   brideParents: 'Ashok & Vijaya Patil',
   /** Editable groom's-parent placeholder. */
   groomParents: 'Rajendra & Priti Chaudhari',
@@ -96,6 +96,13 @@ const events: WeddingEvent[] = [
 const copy = {
   decorativeLine: 'Shree Ganesh',
   showDecorativeLine: true,
+  brand: {
+    mark: names.monogram,
+    names: names.couple,
+    date: date.display,
+    label: 'The wedding of',
+    home: 'Back to the beginning',
+  },
   opener: {
     eyebrow: 'A WEDDING INVITATION',
     sealHint: 'tap to reveal',
@@ -109,11 +116,25 @@ const copy = {
   },
   hero: {
     eyebrow: 'TOGETHER · A BEAUTIFUL BEGINNING',
+    kicker: 'THE WEDDING OF',
     names: names.couple,
     nameLines: [names.groomFirst, `& ${names.brideFirst}`],
     date: date.line,
-    scroll: 'Scroll',
-    alt: 'The groom’s feet in white churidar beside the bride’s feet in a red brocade saree',
+    venue: venue.name,
+    scroll: 'Scroll to unfold',
+    alt: 'A flower-laden sunset mandap beside the sea, with a petal-strewn aisle',
+  },
+  union: {
+    eyebrow: 'THE SACRED UNION',
+    title: 'With every step, a promise',
+    quote:
+      'As two families become one, we invite you to witness the vows that begin forever.',
+    when: `${events[1].when} · ${events[1].time}`,
+    where: venue.name,
+    caption: 'The mandap · Star Lawns, Bhusawal',
+    imageLabel: 'THE MANDAP',
+    imageIndex: '01',
+    alt: 'The bride’s jewelled feet and the groom’s bare feet beside a brass lamp and a rangoli',
   },
   invitation: {
     sectionEyebrow: 'THE INVITATION',
@@ -131,12 +152,16 @@ const copy = {
     dateLabels: { day: 'DATE', month: 'MONTH', year: 'YEAR' },
     dateValues: { day: date.day, month: date.month, year: date.year },
     altArch: 'Gold arch frame with the couple’s feet and rose petals',
+    altKalash: 'A brass kalash overflowing with wheat, flowers and banana leaves',
+    note: 'A celebration of love, family and tradition',
+    sideTitle: 'Shubh Vivah',
   },
   celebrations: {
     eyebrow: 'THE CELEBRATIONS',
     title: 'The Celebrations',
+    intro: 'Three moments, one unforgettable beginning.',
     addToCalendar: 'Add to Calendar',
-    altArt: 'Wedding aisle with peach drapes, flowers and warm light',
+    altArt: 'A warm wedding reception stage with fairy lights, plants and a guitar',
     iconAlt: {
       turmeric: 'Turmeric bowl illustration',
       kalash: 'Mandap and kalash illustration',
@@ -164,6 +189,14 @@ const copy = {
     footer: `With love, the ${family.closingFamilies} families`,
     altHands: 'The groom’s hand holding the bride’s mehendi hand beside a red and white rose garland',
     altAisle: 'Wedding aisle with peach drapes, flowers and warm light',
+    altLamp: 'A tall brass lamp and jasmine garlands against a warm peach wall',
+    invite: 'Join us beneath the warm glow of lamps, jasmine and fairy lights.',
+  },
+  closing: {
+    eyebrow: 'SEE YOU THERE',
+    line: "We can't wait to celebrate with you.",
+    note: 'Your presence is the blessing we cherish most.',
+    alt: 'Rose petals and glowing brass diyas on a soft pink backdrop',
   },
   rsvp: {
     label: 'RSVP on WhatsApp',
@@ -198,6 +231,12 @@ export const wedding = {
     lotusDivider: '/images/lotus-divider.svg',
     lotusWatermark: '/images/lotus-watermark.svg',
     ogCover: '/images/og-cover.webp',
+    sunsetMandap: '/images/sunset-mandap.webp',
+    kalashDecor: '/images/kalash-decor.webp',
+    receptionStage: '/images/reception-stage.webp',
+    ceremonialFeet: '/images/ceremonial-feet.webp',
+    jasmineLamp: '/images/jasmine-lamp.webp',
+    rosePetals: '/images/rose-petals.webp',
   },
   /** Leave empty to hide the optional RSVP button. */
   rsvp: {

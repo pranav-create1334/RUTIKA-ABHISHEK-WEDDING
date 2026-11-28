@@ -8,7 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 0.0.0.0",
     "typecheck": "tsc --noEmit",
-    "assets": "node scripts/generate-brand-assets.mjs && node scripts/generate-og.mjs",
+    "assets": "node scripts/generate-brand-assets.mjs && node scripts/optimize-new-images.mjs && node scripts/generate-og.mjs",
     "verify": "node scripts/verify.mjs"
   },
   "dependencies": {

@@ -1,4 +1,5 @@
 import { wedding } from '../data/wedding';
+import { Monogram } from './Monogram';
 
 type GoldRuleProps = {
   className?: string;
@@ -17,20 +18,25 @@ export function GoldRule({ className = '', shimmer = true }: GoldRuleProps) {
   );
 }
 
-/** A small wax-style seal, reused on the hero photograph. */
+/** A small wax-style seal carrying the AR monogram. */
 export function MonogramSeal({ className = '' }: { className?: string }) {
   return (
     <span className={`monogram-seal ${className}`} aria-hidden="true">
       <span className="monogram-seal__inner" />
-      <span className="name-script monogram-seal__text">{wedding.names.monogram}</span>
-      <svg viewBox="0 0 48 20" className="monogram-seal__lotus" fill="none">
-        <path
-          d="M24 17c-7-3.4-10.4-7.1-10.4-11 3.7.5 6.4 2 8 4.5-.4-4 1.3-7.2 4.4-9.5 1.1 3.7 1.1 6.9 0 9.5 1.7-2.4 4.4-3.9 8.4-4.5 0 3.9-3.4 7.6-10.4 11Z"
-          stroke="currentColor"
-          strokeWidth="1"
-          strokeLinejoin="round"
-        />
-      </svg>
+      <Monogram className="monogram-seal__mark" />
+      <span className="monogram-seal__spark" />
+    </span>
+  );
+}
+
+/** The monogram used as a quiet signature on cream or maroon. */
+export function MonogramSignature({ className = '' }: { className?: string }) {
+  return (
+    <span className={`inline-flex flex-col items-center gap-1 ${className}`}>
+      <Monogram className="h-10 w-12" />
+      <span className="caps text-[9px] font-semibold tracking-[0.3em] opacity-70">
+        {wedding.date.display}
+      </span>
     </span>
   );
 }

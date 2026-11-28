@@ -1,28 +1,35 @@
 # Missing / optional assets
 
-**No blocking images are missing.** The three supplied photographs are used, and all ornaments, patterns, textures, the arch frame, the envelope emboss and the OG cover are generated from vector/photo sources.
+**No blocking images are missing.** All six supplied photographs are used, the **AR** monogram is drawn inline as SVG, and every ornament, pattern, texture, envelope emboss and the OG cover is generated from vector or photo sources.
 
 ## Optional upgrades
 
-### 1. Higher-resolution hero feet photo
+### 1. Higher-resolution versions of the six new photographs
 
-The supplied `hero-feet.png` is 569 × 351 px. It is displayed inside the arch at roughly 326 × 408 CSS px on phones and 452 × 565 on desktop, so it remains acceptable with grain and a soft crop. A larger source would make the arch noticeably crisper on high-density screens.
+The six images in `brand-assests/New-images/` are roughly **506–508 px square**. They have been upscaled to 1500 px and softened with grain/overlays, which holds up well on phones, but larger originals would make the hero, the Sacred Union arch and the venue lamp noticeably crisper on high-density desktop screens.
 
-- **Placement:** hero screen, inside the pointed gold arch (`public/images/hero-arch.webp`).
-- **Target size:** 1600 × 1000 px (landscape), or 1200 × 1500 if you prefer a portrait crop.
-- **Prompt:** “Top-down editorial wedding photograph of an Indian groom’s feet in a white churidar beside the bride’s feet in a deep red brocade saree, soft warm indoor light, scattered rose petals and a single green leaf, shallow depth of field, cream marble floor, no faces, no text, natural film grain, 1600 × 1000.”
+| Site placement | Current file | Suggested source |
+| --- | --- | --- |
+| Hero | `sunset-mandap.webp` | 2400 × 1600 or 2000 × 2000 |
+| Invitation | `kalash-decor.webp` | 2000 × 2000 |
+| Sacred Union | `ceremonial-feet.webp` | 2000 × 2500 portrait |
+| Celebrations | `reception-stage.webp` | 2400 × 1600 |
+| Venue | `jasmine-lamp.webp` | 2000 × 2000 |
+| Closing | `rose-petals.webp` | 2000 × 2000 |
 
-### 2. Clean Ganesh line art for the wax seal
+Keep the same filenames and run `npm run assets`; `scripts/optimize-new-images.mjs` will resize, sharpen and re-encode them automatically.
 
-The invitation now includes a minimal inline Ganesh mark above “Shree Ganesh”. The opener keeps the **A & R** monogram with a lotus because the reference seal contained Devanagari and no clean Ganesh seal artwork was supplied. If the family wants Ganesh on the wax seal too, supply a clean single-colour line drawing.
+### 2. Clean Ganesh line art (optional)
+
+The invitation includes a minimal inline Ganesh mark above “Shree Ganesh”. The envelope and invitation seals now carry the **AR** monogram instead of the old A & R lettering. If the family wants Ganesh on the wax seal too, supply a clean single-colour line drawing.
 
 - **Placement:** centre of the maroon wax seal on the opener.
 - **Target size:** 1024 × 1024 px PNG or SVG, transparent background.
 - **Prompt:** “Minimal single-line Ganesh icon, elegant continuous gold line art, symmetrical, centred, no text, no background, no shading, premium wedding stationery style, 1024 × 1024, transparent PNG.”
 
-### 3. Star Lawns venue photograph
+### 3. Star Lawns venue photograph (optional)
 
-The venue screen currently uses a parchment panel, the generated pavilion silhouette and the hands photograph. A real venue photo is optional but would make the venue section more personal.
+The venue screen now uses the supplied jasmine-and-brass-lamp photograph. A real photograph of Star Lawns would make the venue section more personal, but it is not required.
 
 - **Placement:** behind or beside the “Star Lawns, Bhusawal” parchment panel.
 - **Target size:** 1600 × 1000 px, landscape.
@@ -30,20 +37,20 @@ The venue screen currently uses a parchment panel, the generated pavilion silhou
 
 ### 4. Audio and RSVP
 
-- **Audio:** the song lives at `public/audio/kudmayi.mp3`. It begins on the envelope tap and can be paused/resumed from the music button on the right. To swap the track, replace the mp3 at the same path and rebuild.
+- **Audio:** the song lives at `public/audio/kudmayi.mp3`. It begins on the envelope tap and can be paused/resumed from the music button. To swap the track, replace the mp3 at the same path and rebuild.
 - **RSVP:** add a WhatsApp number to `wedding.rsvp.number` to reveal the RSVP button. The prefilled message is already in the config.
 
 ## Generated assets already in the project
 
 These are used by the site and are also stored in `brand-assests/generated/`:
 
-- `hero-arch.webp` — pointed gold arch composite from the real feet photo
 - `maroon-pattern.svg` / `.webp` — seamless maroon and gold diamond-lotus tile
-- `temple-skyline.svg` / `.webp` — pavilion silhouettes for the hero and venue; the opener uses the same shape inline
 - `corner-flourish.svg` — gold corner ornament
 - `lotus-divider.svg` — gold lotus rule
 - `envelope-emboss.svg` — subtle embossed sprig pattern
-- `og-cover.webp` — 1200 × 630 social preview
+- `og-cover.webp` — 1200 × 630 social preview with the sunset mandap and AR branding
+- `hero-arch.webp` — legacy arch composite from the earlier hero
+- `temple-skyline.svg` / `.webp` — legacy pavilion silhouettes
 - `WeddingMotifs.tsx` — inline SVG torans, marigolds, kalash/coconut, diyas, dhol, dancer, sacred fire, knot, home tree and Ganesh mark (source file, not a generated image)
 
-Regenerate all of them with `npm run assets`. The motif library is maintained in `src/components/WeddingMotifs.tsx` and needs no asset regeneration.
+Regenerate all of them with `npm run assets`. The six new photographs are optimized by `scripts/optimize-new-images.mjs`; the motif library is maintained in `src/components/WeddingMotifs.tsx` and needs no asset regeneration.

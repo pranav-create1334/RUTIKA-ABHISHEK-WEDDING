@@ -1,6 +1,6 @@
 {
-  "passed": 63,
-  "total": 63,
+  "passed": 73,
+  "total": 73,
   "results": [
     {
       "name": "Envelope renders on load",
@@ -40,7 +40,7 @@
     {
       "name": "Envelope sequence completes in 3–4.8s",
       "ok": true,
-      "detail": "3761ms"
+      "detail": "4354ms"
     },
     {
       "name": "Music starts after the envelope is tapped",
@@ -98,14 +98,29 @@
       "detail": ""
     },
     {
-      "name": "Hero photo is framed, not full-screen",
+      "name": "Hero photo is full-bleed",
       "ok": true,
-      "detail": "330x413"
+      "detail": "406x948"
     },
     {
-      "name": "Scroll is 6–8 phone heights",
+      "name": "Hero uses the new sunset mandap photo",
       "ok": true,
-      "detail": "6.63 screens"
+      "detail": ""
+    },
+    {
+      "name": "AR monogram is in the fixed header",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Interactive flower layer is present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Scroll is 6–11 phone heights",
+      "ok": true,
+      "detail": "8.23 screens"
     },
     {
       "name": "Invitation: bride parents",
@@ -134,6 +149,16 @@
     },
     {
       "name": "Invitation: parchment is visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Union section copy",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Union photo loaded",
       "ok": true,
       "detail": ""
     },
@@ -218,12 +243,22 @@
       "detail": ""
     },
     {
-      "name": "Hands photo loaded",
+      "name": "Venue photo loaded",
       "ok": true,
       "detail": ""
     },
     {
       "name": "RSVP hidden without a number",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Closing photo loaded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Closing names visible",
       "ok": true,
       "detail": ""
     },
@@ -255,7 +290,7 @@
     {
       "name": "Every content image is under 250KB",
       "ok": true,
-      "detail": "[{\"name\":\"hero-arch.webp\",\"kb\":38,\"ok\":true},{\"name\":\"hero-feet.webp\",\"kb\":25,\"ok\":true},{\"name\":\"aisle-drapes.webp\",\"kb\":162,\"ok\":true},{\"name\":\"hands-garland.webp\",\"kb\":102,\"ok\":true},{\"name\":\"maroon-pattern.webp\",\"kb\":9,\"ok\":true},{\"name\":\"temple-skyline.webp\",\"kb\":6,\"ok\":true}]"
+      "detail": "[{\"name\":\"hero-arch.webp\",\"kb\":38,\"ok\":true},{\"name\":\"hero-feet.webp\",\"kb\":25,\"ok\":true},{\"name\":\"aisle-drapes.webp\",\"kb\":162,\"ok\":true},{\"name\":\"hands-garland.webp\",\"kb\":102,\"ok\":true},{\"name\":\"maroon-pattern.webp\",\"kb\":9,\"ok\":true},{\"name\":\"temple-skyline.webp\",\"kb\":6,\"ok\":true},{\"name\":\"sunset-mandap.webp\",\"kb\":173,\"ok\":true},{\"name\":\"kalash-decor.webp\",\"kb\":107,\"ok\":true},{\"name\":\"reception-stage.webp\",\"kb\":118,\"ok\":true},{\"name\":\"ceremonial-feet.webp\",\"kb\":154,\"ok\":true},{\"name\":\"jasmine-lamp.webp\",\"kb\":96,\"ok\":true},{\"name\":\"rose-petals.webp\",\"kb\":44,\"ok\":true}]"
     },
     {
       "name": "OG title has names and date",
@@ -293,7 +328,7 @@
       "detail": "1440px"
     },
     {
-      "name": "Desktop hero is a two-column composition",
+      "name": "Desktop hero photo is full-bleed",
       "ok": true,
       "detail": ""
     },
@@ -304,6 +339,21 @@
     },
     {
       "name": "No horizontal overflow at 1440px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Closing photo loaded on desktop",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Flowers burst on pointer interaction",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Header darkens after scrolling",
       "ok": true,
       "detail": ""
     },

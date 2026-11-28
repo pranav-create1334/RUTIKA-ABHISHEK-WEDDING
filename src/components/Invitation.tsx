@@ -1,14 +1,10 @@
 import { useRef, type ReactNode } from 'react';
-import {
-  m,
-  useMotionTemplate,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from 'framer-motion';
+import { m, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { wedding } from '../data/wedding';
-import { GoldRule, LotusWatermark } from './Ornaments';
-import { GaneshMark, KalashCoconut, MangoToran, MarigoldString } from './WeddingMotifs';
+import { GoldRule } from './Ornaments';
+import { GaneshMark, KalashCoconut } from './WeddingMotifs';
+import { Monogram } from './Monogram';
+import { ScrollDrop } from './ScrollDrop';
 
 const c = wedding.copy.invitation;
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -22,17 +18,10 @@ function Reveal({
   delay?: number;
   className?: string;
 }) {
-  const reduced = useReducedMotion();
   return (
-    <m.div
-      initial={reduced ? undefined : { opacity: 0, y: 20 }}
-      whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 0.8, ease: EASE, delay }}
-      className={className}
-    >
+    <ScrollDrop className={className} from={-30 - delay * 26}>
       {children}
-    </m.div>
+    </ScrollDrop>
   );
 }
 
@@ -41,52 +30,50 @@ export function Invitation() {
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ['start end', 'center center'],
+    offset: ['start end', 'end start'],
   });
-
-  const reveal = useTransform(scrollYProgress, [0.08, 0.62], [0, 1]);
-  const clipPath = useTransform(
-    scrollYProgress,
-    [0.08, 0.62],
-    ['inset(0 0 100% 0)', 'inset(0 0 0% 0)'],
-  );
-  const rollerTop = useMotionTemplate`calc(${reveal} * 100% - 26px)`;
-  const rollerOpacity = useTransform(scrollYProgress, [0.04, 0.14], [0, 1]);
-  const garlandY = useTransform(scrollYProgress, [0, 1], [0, 26]);
-  const kalashY = useTransform(scrollYProgress, [0, 1], [8, -8]);
-  const toranY = useTransform(scrollYProgress, [0, 1], [0, -14]);
+  const imageY = useTransform(scrollYProgress, [0, 1], ['-5%', '7%']);
+  const cardY = useTransform(scrollYProgress, [0, 1], ['3%', '-2%']);
 
   return (
     <section
       ref={ref}
       data-testid="invitation"
-      className="maroon-pattern relative flex min-h-[128svh] flex-col justify-center overflow-hidden py-20 lg:py-28"
+      className="relative overflow-hidden bg-maroon-dark px-4 pb-24 pt-[34svh] sm:px-8 sm:pb-28 lg:px-14 lg:pb-32 lg:pt-28"
     >
-      <div className="pointer-events-none absolute inset-0 bg-maroon-dark/15" aria-hidden="true" />
-      <div className="pointer-events-none absolute inset-0 vignette opacity-40" aria-hidden="true" />
       <m.div
-        className="pointer-events-none absolute inset-x-0 top-0 z-0"
-        style={reduced ? undefined : { y: toranY }}
+        className="absolute inset-x-0 -top-[6%] h-[112%] will-change-transform"
+        style={reduced ? undefined : { y: imageY }}
       >
-        <MangoToran className="toran-sway h-12 w-full text-gold-light opacity-45 sm:h-16" />
+        <img
+          src={wedding.images.kalashDecor}
+          alt={c.altKalash}
+          width="1500"
+          height="1500"
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover object-[72%_62%] lg:object-center"
+        />
       </m.div>
+      <div className="pointer-events-none absolute inset-0 invitation-veil" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-0 vignette opacity-45" aria-hidden="true" />
 
-      <div className="relative z-10 mx-auto w-full max-w-[940px] px-4 sm:px-8">
-        <p className="caps mb-10 text-center text-[12px] font-semibold text-cream/85">{c.sectionEyebrow}</p>
+      {/* Mobile image band label */}
+      <div className="absolute inset-x-0 top-0 z-10 flex flex-col items-center gap-3 px-6 pt-[86px] lg:hidden">
+        <p className="caps text-[10px] font-semibold tracking-[0.26em] text-cream/95">
+          {c.sectionEyebrow}
+        </p>
+        <GoldRule className="w-20" />
+      </div>
 
-        <div className="relative">
-          {/* Top roller */}
-          <div className="relative z-30 mx-auto flex h-[22px] w-[calc(100%+10px)] items-center">
-            <span className="roll-finial absolute -left-2 h-7 w-7 rounded-full" aria-hidden="true" />
-            <span className="roll-bar h-[18px] w-full rounded-full" aria-hidden="true" />
-            <span className="roll-finial absolute -right-2 h-7 w-7 rounded-full" aria-hidden="true" />
-          </div>
-
-          {/* Parchment unrolls with scroll */}
-          <m.div
-            style={reduced ? undefined : { clipPath }}
-            className="parchment paper-grain parchment-top relative z-20 mx-auto -mt-1 w-[calc(100%-12px)] px-6 pb-12 pt-14 sm:px-10 lg:px-16 lg:pb-16 lg:pt-16"
+      <div className="relative z-10 mx-auto grid w-full max-w-content items-center gap-10 lg:grid-cols-[minmax(0,620px)_1fr] lg:gap-16">
+        <m.div style={reduced ? undefined : { y: cardY }} className="relative mx-auto w-full max-w-[640px]">
+          <ScrollDrop
+            from={52}
+            offset={['start 0.98', 'start 0.35']}
+            className="parchment paper-grain relative overflow-hidden px-6 pb-10 pt-14 shadow-[0_40px_100px_-42px_rgba(26,4,12,.95)] sm:px-10 sm:pb-12 sm:pt-16 lg:px-12"
           >
+            <span className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-gold to-transparent" />
             <img
               src={wedding.images.cornerFlourish}
               alt=""
@@ -112,141 +99,130 @@ export function Invitation() {
               className="pointer-events-none absolute bottom-3 right-3 h-14 w-14 -scale-100 opacity-70 sm:h-20 sm:w-20"
             />
 
-            <LotusWatermark className="absolute bottom-6 left-1/2 w-[360px] max-w-[86%] -translate-x-1/2 opacity-[0.055]" />
-
-            <m.div
-              className="pointer-events-none absolute left-1 top-28 z-0 hidden w-12 text-gold/65 lg:block"
-              style={reduced ? undefined : { y: garlandY }}
-            >
-              <MarigoldString className="garland-sway h-auto w-full" />
-            </m.div>
-            <m.div
-              className="pointer-events-none absolute right-1 top-28 z-0 hidden w-12 -scale-x-100 text-gold/65 lg:block"
-              style={reduced ? undefined : { y: garlandY }}
-            >
-              <MarigoldString className="garland-sway h-auto w-full" />
-            </m.div>
-
             <div className="relative z-10 text-center">
               <Reveal>
-                <m.div
-                  className="mx-auto mb-1 h-11 w-11 text-gold/90 sm:h-14 sm:w-14"
-                  style={reduced ? undefined : { y: kalashY }}
-                >
+                <div className="mx-auto mb-1 h-10 w-10 text-gold/90 sm:h-12 sm:w-12">
                   <GaneshMark className="h-full w-full" />
-                </m.div>
-
+                </div>
                 {wedding.copy.showDecorativeLine && (
-                  <p className="script text-[34px] leading-none text-maroon/90">
+                  <p className="script text-[32px] leading-none text-maroon/90 sm:text-[36px]">
                     {wedding.copy.decorativeLine}
                   </p>
                 )}
-
                 <img
                   src={wedding.images.lotusDivider}
                   alt=""
                   aria-hidden="true"
-                  className="mx-auto mt-3 w-44 opacity-90 sm:w-52"
+                  className="mx-auto mt-2 w-40 opacity-90 sm:w-48"
                 />
               </Reveal>
 
               <Reveal delay={0.08}>
-                <p className="shimmer-text script mt-1 text-[clamp(44px,9vw,62px)] leading-[1.05] text-maroon">
+                <p className="shimmer-text script mt-1 text-[clamp(42px,10vw,58px)] leading-[1.05] text-maroon">
                   {c.welcome}
                 </p>
-                <p className="caps mt-2 text-[12px] font-semibold tracking-[0.2em] text-charcoal/85">
+                <p className="caps mt-2 text-[11px] font-semibold tracking-[0.2em] text-charcoal/85 sm:text-[12px]">
                   {c.eyebrow}
                 </p>
               </Reveal>
 
               <Reveal delay={0.14}>
-                <p className="mt-8 font-display text-[22px] font-semibold italic leading-snug text-maroon/90 sm:text-[26px]">
+                <p className="mt-7 font-display text-[21px] font-semibold italic leading-snug text-maroon/90 sm:text-[24px]">
                   {c.salutation}
                 </p>
-                <p className="caps mt-4 text-[12px] font-semibold leading-relaxed text-charcoal/90">
+                <p className="caps mt-3 text-[11px] font-semibold leading-relaxed text-charcoal/90 sm:text-[12px]">
                   {c.blessing}
                 </p>
-
-                <p className="mt-4 text-balance font-display text-[32px] font-semibold italic leading-tight text-maroon sm:text-[40px]">
+                <p className="mt-3 text-balance font-display text-[27px] font-semibold italic leading-tight text-maroon sm:text-[34px]">
                   {c.hosts}
                 </p>
-
-                <p className="mx-auto mt-5 max-w-[430px] text-[16px] font-medium leading-relaxed text-charcoal/95 sm:text-[17px]">
+                <p className="mx-auto mt-4 max-w-[420px] text-[15px] font-medium leading-relaxed text-charcoal/95 sm:text-[16px]">
                   {c.request}
                 </p>
               </Reveal>
 
               <Reveal delay={0.2}>
-                <div className="mt-8">
-                  <p className="name-script text-[68px] leading-[0.9] text-maroon sm:text-[80px]">
-                    {c.bride}
-                  </p>
-                  <p className="mt-2 text-[15px] font-medium leading-relaxed text-charcoal/95">
-                    {c.brideParents}
-                  </p>
-                </div>
+                <div className="mt-7 grid items-center gap-3 sm:grid-cols-[1fr_auto_1fr] sm:gap-4">
+                  <div>
+                    <p className="name-script text-[58px] leading-[0.88] text-maroon sm:text-[68px]">
+                      {c.bride}
+                    </p>
+                    <p className="mt-1 text-[13px] font-medium leading-relaxed text-charcoal/95 sm:text-[14px]">
+                      {c.brideParents}
+                    </p>
+                  </div>
 
-                <div className="my-6 flex items-center justify-center gap-3">
-                  <span className="h-px w-7 bg-gold/60" aria-hidden="true" />
-                  <p className="caps text-[12px] font-semibold text-charcoal/85">{c.with}</p>
-                  <span className="h-px w-7 bg-gold/60" aria-hidden="true" />
-                </div>
+                  <div className="flex items-center justify-center gap-2 sm:flex-col">
+                    <span className="h-px w-8 bg-gold/60 sm:h-8 sm:w-px" aria-hidden="true" />
+                    <p className="caps text-[10px] font-semibold text-charcoal/85">{c.with}</p>
+                    <span className="h-px w-8 bg-gold/60 sm:h-8 sm:w-px" aria-hidden="true" />
+                  </div>
 
-                <div>
-                  <p className="name-script text-[68px] leading-[0.9] text-maroon sm:text-[80px]">
-                    {c.groom}
-                  </p>
-                  <p className="mt-2 text-[15px] font-medium leading-relaxed text-charcoal/95">
-                    {c.groomParents}
-                  </p>
+                  <div>
+                    <p className="name-script text-[58px] leading-[0.88] text-maroon sm:text-[68px]">
+                      {c.groom}
+                    </p>
+                    <p className="mt-1 text-[13px] font-medium leading-relaxed text-charcoal/95 sm:text-[14px]">
+                      {c.groomParents}
+                    </p>
+                  </div>
                 </div>
               </Reveal>
 
               <Reveal delay={0.26}>
-                <div className="mx-auto mt-10 grid max-w-[420px] grid-cols-3 gap-2 sm:gap-3">
+                <div className="mx-auto mt-8 grid max-w-[400px] grid-cols-3 gap-2 sm:gap-3">
                   {(['day', 'month', 'year'] as const).map((key, index) => (
-                    <m.div
+                    <ScrollDrop
                       key={key}
-                      initial={reduced ? undefined : { opacity: 0, y: 10 }}
-                      whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: 0.4 }}
-                      transition={{ duration: 0.55, ease: EASE, delay: 0.08 * index }}
+                      from={-20 - index * 6}
                       className="relative overflow-hidden rounded-[5px] border border-gold/75 bg-maroon px-2 pb-2.5 pt-2 shadow-[inset_0_0_0_3px_rgba(246,231,200,.08),0_10px_20px_-16px_rgba(74,10,32,.8)]"
                     >
                       <span className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-gold-light/60 to-transparent" />
-                      <p className="caps text-[10px] font-semibold tracking-[0.16em] text-cream/90">
+                      <p className="caps text-[9px] font-semibold tracking-[0.16em] text-cream/90 sm:text-[10px]">
                         {c.dateLabels[key]}
                       </p>
-                      <p className="mt-1 font-display text-[30px] font-semibold leading-none text-cream sm:text-[34px]">
+                      <p className="mt-1 font-display text-[28px] font-semibold leading-none text-cream sm:text-[32px]">
                         {c.dateValues[key]}
                       </p>
-                    </m.div>
+                    </ScrollDrop>
                   ))}
                 </div>
 
-                <m.div
-                  className="mx-auto mt-8 w-12 text-gold/85 sm:w-14"
-                  style={reduced ? undefined : { y: kalashY }}
-                >
-                  <KalashCoconut className="h-auto w-full" />
-                </m.div>
+                <ScrollDrop className="mx-auto mt-6 w-10 text-gold/85 sm:w-12" from={-18}>
+                  <m.div
+                    animate={reduced ? undefined : { y: [0, -5, 0] }}
+                    transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut' }}
+                  >
+                    <KalashCoconut className="h-auto w-full" />
+                  </m.div>
+                </ScrollDrop>
 
-                <GoldRule className="mx-auto mt-7 w-28" />
+                <GoldRule className="mx-auto mt-5 w-24" />
+                <p className="mt-4 text-[12px] font-medium italic text-charcoal/80">{c.note}</p>
               </Reveal>
             </div>
-          </m.div>
+          </ScrollDrop>
+        </m.div>
 
-          {/* Bottom roller follows the unroll */}
-          <m.div
-            className="pointer-events-none absolute left-0 right-0 z-30 mx-auto flex h-[22px] w-[calc(100%+10px)] items-center"
-            style={reduced ? { bottom: 0 } : { top: rollerTop, opacity: rollerOpacity }}
-            aria-hidden="true"
-          >
-            <span className="roll-finial absolute -left-2 h-7 w-7 rounded-full" />
-            <span className="roll-bar h-[18px] w-full rounded-full" />
-            <span className="roll-finial absolute -right-2 h-7 w-7 rounded-full" />
-          </m.div>
-        </div>
+        {/* Quiet desktop caption over the kalash side. */}
+        <m.div
+          className="relative hidden justify-end lg:flex"
+          initial={reduced ? undefined : { opacity: 0, x: 28 }}
+          whileInView={reduced ? undefined : { opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{ duration: 1, ease: EASE, delay: 0.25 }}
+        >
+          <div className="mb-8 mr-20 max-w-[260px] border-r border-gold/45 pr-6 text-right">
+            <Monogram className="ml-auto h-16 w-20 text-gold-light" />
+            <p className="caps mt-4 text-[10px] font-semibold leading-relaxed tracking-[0.22em] text-cream/85">
+              {c.sectionEyebrow}
+            </p>
+            <p className="script mt-2 text-[30px] leading-tight text-cream">
+              {c.sideTitle}
+            </p>
+            <span className="mt-4 ml-auto block h-px w-16 bg-gold/55" aria-hidden="true" />
+          </div>
+        </m.div>
       </div>
     </section>
   );

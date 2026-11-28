@@ -3,6 +3,7 @@ import { wedding } from '../data/wedding';
 import { playMusic } from '../lib/music';
 import { GoldRule, TempleSkyline } from './Ornaments';
 import { Petals } from './Petals';
+import { Monogram } from './Monogram';
 import { KalashCoconut, MangoToran, MarigoldString, Diya } from './WeddingMotifs';
 
 const c = wedding.copy.opener;
@@ -73,8 +74,11 @@ export function EnvelopeOpener({ onOpen, onPrepare }: OpenerProps) {
 
       <Petals count={10} className="z-[1]" />
 
-      <div className="absolute inset-x-0 top-[max(40px,env(safe-area-inset-top))] z-10 flex flex-col items-center gap-3">
-        <p className="caps text-center text-[11px] font-semibold text-cream/85">{c.eyebrow}</p>
+      <div className="absolute inset-x-0 top-[max(30px,env(safe-area-inset-top))] z-10 flex flex-col items-center gap-2.5">
+        <Monogram className="h-12 w-14 text-gold-light drop-shadow-[0_2px_12px_rgba(26,4,12,.55)]" />
+        <p className="caps text-center text-[10px] font-semibold tracking-[0.22em] text-cream/85 sm:text-[11px]">
+          {c.eyebrow}
+        </p>
         <GoldRule className="w-20" />
       </div>
 
@@ -180,22 +184,8 @@ export function EnvelopeOpener({ onOpen, onPrepare }: OpenerProps) {
               >
                 <span className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_32%_24%,rgba(255,247,222,.18),transparent_38%)]" />
                 <span className="pointer-events-none absolute inset-[5px] rounded-full border border-gold-light/25" />
-                <span className="name-script pointer-events-none relative text-[25px] leading-none text-gold-light">
-                  {wedding.names.monogram}
-                </span>
-                <svg
-                  viewBox="0 0 48 20"
-                  className="pointer-events-none absolute bottom-[9px] h-4 w-10"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M24 17c-7-3.4-10.4-7.1-10.4-11 3.7.5 6.4 2 8 4.5-.4-4 1.3-7.2 4.4-9.5 1.1 3.7 1.1 6.9 0 9.5 1.7-2.4 4.4-3.9 8.4-4.5 0 3.9-3.4 7.6-10.4 11Z"
-                    stroke="#E2C37A"
-                    strokeWidth="1"
-                    strokeLinejoin="round"
-                  />
-                </svg>
+                <Monogram className="pointer-events-none relative h-10 w-11 text-gold-light" />
+                <span className="pointer-events-none absolute bottom-[7px] h-1 w-1 rotate-45 border border-gold-light/70" />
               </button>
 
             </div>

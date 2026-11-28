@@ -47,7 +47,7 @@ export function AudioToggle() {
       transition={{ duration: 0.75, ease: EASE, delay: 0.85 }}
       whileHover={reduced ? undefined : { scale: 1.06 }}
       whileTap={{ scale: 0.94 }}
-      className="group fixed right-3 top-1/2 z-50 flex min-h-[64px] w-[52px] -translate-y-1/2 flex-col items-center justify-center gap-1.5 rounded-full border border-gold/65 bg-maroon/90 px-1 py-2.5 text-cream shadow-[0_12px_34px_-14px_rgba(26,4,12,.9),inset_0_0_0_3px_rgba(246,231,200,.08)] backdrop-blur-sm transition-colors duration-300 hover:border-gold-light hover:bg-maroon sm:right-5 sm:w-[58px]"
+      className="group fixed bottom-4 right-4 z-50 flex h-12 w-12 items-center justify-center rounded-full border border-gold/65 bg-maroon/90 text-cream shadow-[0_12px_34px_-14px_rgba(26,4,12,.9),inset_0_0_0_3px_rgba(246,231,200,.08)] backdrop-blur-sm transition-colors duration-300 hover:border-gold-light hover:bg-maroon sm:bottom-auto sm:right-5 sm:top-1/2 sm:h-auto sm:min-h-[64px] sm:w-[58px] sm:-translate-y-1/2 sm:flex-col sm:gap-1.5 sm:px-1 sm:py-2.5"
     >
       <span className={`relative grid h-9 w-9 place-items-center rounded-full bg-gold/15 transition-colors duration-300 group-hover:bg-gold/25 ${playing ? 'text-gold-light' : 'text-cream/85'}`}>
         {playing && !reduced && (
@@ -56,7 +56,9 @@ export function AudioToggle() {
         <MusicNote className="relative h-[22px] w-[22px]" />
       </span>
 
-      <span className="flex h-3.5 items-end gap-[2px]" aria-hidden="true">
+      <span className="absolute right-1 top-1 h-2 w-2 rounded-full bg-gold-light shadow-[0_0_6px_rgba(226,195,122,.8)] sm:hidden" aria-hidden="true" />
+
+      <span className="hidden h-3.5 items-end gap-[2px] sm:flex" aria-hidden="true">
         {[0, 1, 2, 3].map((bar) => (
           <span
             key={bar}
@@ -66,7 +68,7 @@ export function AudioToggle() {
         ))}
       </span>
 
-      <span className="caps text-[10px] font-semibold leading-none tracking-[0.12em] text-cream/90">
+      <span className="caps hidden text-[10px] font-semibold leading-none tracking-[0.12em] text-cream/90 sm:block">
         {playing ? c.onState : c.offState}
       </span>
     </m.button>

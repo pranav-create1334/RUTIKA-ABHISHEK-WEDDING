@@ -1,8 +1,23 @@
 import { spawn } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import lighthouse from 'lighthouse';
 import * as chromeLauncher from 'chrome-launcher';
+
+function chromiumPath() {
+  if (process.env.CHROME_PATH) return process.env.CHROME_PATH;
+  if (process.platform !== 'win32') return undefined;
+  try {
+    const base = `${process.env.LOCALAPPDATA}\\ms-playwright`;
+    const dir = readdirSync(base)
+      .filter((name) => name.startsWith('chromium-'))
+      .sort()
+      .pop();
+    return dir ? `${base}\\${dir}\\chrome-win64\\chrome.exe` : undefined;
+  } catch {
+    return undefined;
+  }
+}
 
 const PORT = 4389;
 const URL = `http://127.0.0.1:${PORT}/`;
@@ -10,7 +25,7 @@ mkdirSync(resolve('verification'), { recursive: true });
 
 const server = spawn(
   process.execPath,
-  ['node_modules/vite/bin/vite.js', 'preview', '--host', '127.0.0.1', '--port', String(PORT), '--strictPort'],
+  ['node_modules/vite/bin/vite.js', 'preview', '--host', '127.0.0.1', '--port', String(PORT), '--strictPort', '--bypass-lock'],
   { cwd: process.cwd(), stdio: 'ignore', windowsHide: true },
 );
 
@@ -22,7 +37,7 @@ try {
   }
 
   chrome = await chromeLauncher.launch({
-    chromePath: process.env.CHROME_PATH,
+    chromePath: chromiumPath(),
     chromeFlags: ['--headless=new', '--no-sandbox', '--disable-gpu'],
     logLevel: 'silent',
   });
