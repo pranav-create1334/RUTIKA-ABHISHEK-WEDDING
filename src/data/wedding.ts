@@ -202,6 +202,12 @@ const copy = {
     label: 'RSVP on WhatsApp',
     message: `Hello! We're delighted to celebrate the wedding of ${names.bride} and ${names.groom} on 27 December 2026 at ${venue.name}. Looking forward to it!`,
   },
+  credit: {
+    prefix: 'Designed with',
+    suffix: 'by',
+    label: 'aaiyeji.in',
+    href: 'https://aaiyeji.in',
+  },
   audio: {
     title: 'Kudmayi',
     on: 'Pause Kudmayi',

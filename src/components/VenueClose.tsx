@@ -10,6 +10,7 @@ import { Diya, KalashCoconut, MangoToran } from './WeddingMotifs';
 
 const v = wedding.copy.venue;
 const closing = wedding.copy.closing;
+const credit = wedding.copy.credit;
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const STAGGER: Variants = {
@@ -274,7 +275,11 @@ export function VenueClose() {
       </div>
 
       {/* ----------------------------------------------------------- FOOTER */}
-      <div className="maroon-pattern relative flex min-h-[112px] items-center justify-center border-t border-gold/50 px-6 py-6">
+      <footer className="maroon-pattern relative overflow-hidden border-t border-gold/50 px-6 py-8 sm:py-10">
+        <span
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent"
+          aria-hidden="true"
+        />
         <m.div
           className="pointer-events-none absolute bottom-1 left-6 w-9 text-gold-light opacity-70"
           style={reduced ? undefined : { y: diyaY }}
@@ -287,14 +292,30 @@ export function VenueClose() {
         >
           <Diya className="h-auto w-full" />
         </m.div>
-        <div className="flex flex-col items-center text-center">
+        <div className="relative z-10 mx-auto flex max-w-content flex-col items-center text-center">
           <Monogram className="h-11 w-12 text-gold-light" />
           <span className="mx-auto my-2 block h-1 w-1 rotate-45 border border-gold/60" aria-hidden="true" />
           <p className="caps text-[10px] font-semibold tracking-[0.22em] text-cream/90 sm:text-[11px]">
             {wedding.date.display} · {wedding.venue.city}
           </p>
+          <span className="mt-4 h-px w-20 bg-gold/35" aria-hidden="true" />
+          <p className="mt-3 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-[11px] font-medium tracking-[0.03em] text-cream/70 sm:text-[12px]">
+            <span>{credit.prefix}</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" className="h-3.5 w-3.5 fill-red-500">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+            <span>{credit.suffix}</span>
+            <a
+              href={credit.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-gold-light underline-offset-4 transition-colors hover:text-gold hover:underline"
+            >
+              {credit.label}
+            </a>
+          </p>
         </div>
-      </div>
+      </footer>
     </section>
   );
 }

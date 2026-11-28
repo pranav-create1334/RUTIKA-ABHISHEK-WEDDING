@@ -40,7 +40,7 @@
     {
       "name": "Envelope sequence completes in 3–4.8s",
       "ok": true,
-      "detail": "4354ms"
+      "detail": "4228ms"
     },
     {
       "name": "Music starts after the envelope is tapped",
@@ -100,7 +100,7 @@
     {
       "name": "Hero photo is full-bleed",
       "ok": true,
-      "detail": "406x948"
+      "detail": "401x938"
     },
     {
       "name": "Hero uses the new sunset mandap photo",
@@ -120,7 +120,7 @@
     {
       "name": "Scroll is 6–11 phone heights",
       "ok": true,
-      "detail": "8.23 screens"
+      "detail": "8.30 screens"
     },
     {
       "name": "Invitation: bride parents",

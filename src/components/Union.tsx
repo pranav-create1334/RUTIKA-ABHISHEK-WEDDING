@@ -116,12 +116,11 @@ export function Union() {
               </div>
             </m.div>
 
-            <m.div
-              className="absolute bottom-4 left-1/2 z-20 -translate-x-1/2"
-              style={reduced ? undefined : { rotate: sealRotate }}
-            >
-              <MonogramSeal />
-            </m.div>
+            <div className="absolute bottom-4 left-1/2 z-20 -translate-x-1/2">
+              <m.div style={reduced ? undefined : { rotate: sealRotate }}>
+                <MonogramSeal />
+              </m.div>
+            </div>
           </div>
         </ScrollDrop>
       </div>
