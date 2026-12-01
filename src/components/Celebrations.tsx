@@ -66,8 +66,8 @@ export function Celebrations({
         <img
           src={wedding.images.receptionStage}
           alt={c.altArt}
-          width="1500"
-          height="1500"
+          width="506"
+          height="508"
           loading="lazy"
           decoding="async"
           className="h-full w-full object-cover object-[62%_45%] sm:object-center"

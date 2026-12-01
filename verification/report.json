@@ -40,7 +40,7 @@
     {
       "name": "Envelope sequence completes in 3–4.8s",
       "ok": true,
-      "detail": "4228ms"
+      "detail": "3972ms"
     },
     {
       "name": "Music starts after the envelope is tapped",
@@ -100,7 +100,7 @@
     {
       "name": "Hero photo is full-bleed",
       "ok": true,
-      "detail": "401x938"
+      "detail": "402x941"
     },
     {
       "name": "Hero uses the new sunset mandap photo",
@@ -290,7 +290,7 @@
     {
       "name": "Every content image is under 250KB",
       "ok": true,
-      "detail": "[{\"name\":\"hero-arch.webp\",\"kb\":38,\"ok\":true},{\"name\":\"hero-feet.webp\",\"kb\":25,\"ok\":true},{\"name\":\"aisle-drapes.webp\",\"kb\":162,\"ok\":true},{\"name\":\"hands-garland.webp\",\"kb\":102,\"ok\":true},{\"name\":\"maroon-pattern.webp\",\"kb\":9,\"ok\":true},{\"name\":\"temple-skyline.webp\",\"kb\":6,\"ok\":true},{\"name\":\"sunset-mandap.webp\",\"kb\":173,\"ok\":true},{\"name\":\"kalash-decor.webp\",\"kb\":107,\"ok\":true},{\"name\":\"reception-stage.webp\",\"kb\":118,\"ok\":true},{\"name\":\"ceremonial-feet.webp\",\"kb\":154,\"ok\":true},{\"name\":\"jasmine-lamp.webp\",\"kb\":96,\"ok\":true},{\"name\":\"rose-petals.webp\",\"kb\":44,\"ok\":true}]"
+      "detail": "[{\"name\":\"hero-arch.webp\",\"kb\":38,\"ok\":true},{\"name\":\"hero-feet.webp\",\"kb\":25,\"ok\":true},{\"name\":\"aisle-drapes.webp\",\"kb\":162,\"ok\":true},{\"name\":\"hands-garland.webp\",\"kb\":102,\"ok\":true},{\"name\":\"maroon-pattern.webp\",\"kb\":9,\"ok\":true},{\"name\":\"temple-skyline.webp\",\"kb\":6,\"ok\":true},{\"name\":\"sunset-mandap.jpg\",\"kb\":129,\"ok\":true},{\"name\":\"kalash-decor.jpg\",\"kb\":93,\"ok\":true},{\"name\":\"reception-stage.jpg\",\"kb\":96,\"ok\":true},{\"name\":\"ceremonial-feet.jpg\",\"kb\":119,\"ok\":true},{\"name\":\"jasmine-lamp.jpg\",\"kb\":83,\"ok\":true},{\"name\":\"rose-petals.jpg\",\"kb\":47,\"ok\":true}]"
     },
     {
       "name": "OG title has names and date",

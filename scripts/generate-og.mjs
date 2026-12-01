@@ -23,7 +23,7 @@ const executablePath = chromiumPath();
 mkdirSync('public/images', { recursive: true });
 mkdirSync('brand-assests/generated', { recursive: true });
 
-const hero = readFileSync('public/images/sunset-mandap.webp').toString('base64');
+const hero = readFileSync('public/images/sunset-mandap.jpg').toString('base64');
 
 const html = `<!doctype html>
 <html><head>

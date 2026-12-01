@@ -237,12 +237,12 @@ export const wedding = {
     lotusDivider: '/images/lotus-divider.svg',
     lotusWatermark: '/images/lotus-watermark.svg',
     ogCover: '/images/og-cover.webp',
-    sunsetMandap: '/images/sunset-mandap.webp',
-    kalashDecor: '/images/kalash-decor.webp',
-    receptionStage: '/images/reception-stage.webp',
-    ceremonialFeet: '/images/ceremonial-feet.webp',
-    jasmineLamp: '/images/jasmine-lamp.webp',
-    rosePetals: '/images/rose-petals.webp',
+    sunsetMandap: '/images/sunset-mandap.jpg',
+    kalashDecor: '/images/kalash-decor.jpg',
+    receptionStage: '/images/reception-stage.jpg',
+    ceremonialFeet: '/images/ceremonial-feet.jpg',
+    jasmineLamp: '/images/jasmine-lamp.jpg',
+    rosePetals: '/images/rose-petals.jpg',
   },
   /** Leave empty to hide the optional RSVP button. */
   rsvp: {

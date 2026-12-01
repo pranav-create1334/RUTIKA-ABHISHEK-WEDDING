@@ -47,18 +47,18 @@ Calendar links are generated in `src/lib/calendar.ts`. Google Calendar and `.ics
 
 ## Assets
 
-The six client photographs live in `brand-assests/New-images/`. The earlier client photos and style references remain in `brand-assests/`; originals were renamed only and are otherwise untouched.
+The six client photographs live in `brand-assests/New-images/` and are deployed exactly as supplied — no resizing, sharpening or re-encoding. The earlier client photos and style references remain in `brand-assests/`; originals were renamed only and are otherwise untouched.
 
 Derived photos and generated ornaments are written to `public/images/`:
 
 | File | Use |
 | --- | --- |
-| `sunset-mandap.webp` | Full-bleed hero backdrop (173 KB) |
-| `kalash-decor.webp` | Invitation background and desktop kalash panel (107 KB) |
-| `ceremonial-feet.webp` | Sacred Union arch photograph (154 KB) |
-| `reception-stage.webp` | Celebrations background (118 KB) |
-| `jasmine-lamp.webp` | Venue backdrop and mobile arched window (96 KB) |
-| `rose-petals.webp` | Closing / see-you-there backdrop (44 KB) |
+| `sunset-mandap.jpg` | Full-bleed hero backdrop (129 KB) |
+| `kalash-decor.jpg` | Invitation background and desktop kalash panel (93 KB) |
+| `ceremonial-feet.jpg` | Sacred Union arch photograph (119 KB) |
+| `reception-stage.jpg` | Celebrations background (96 KB) |
+| `jasmine-lamp.jpg` | Venue backdrop and mobile arched window (83 KB) |
+| `rose-petals.jpg` | Closing / see-you-there backdrop (47 KB) |
 | `maroon-pattern.webp` | Seamless maroon/gold diamond-lotus tile |
 | `corner-flourish.svg`, `lotus-divider.svg` | Gold line ornaments |
 | `envelope-emboss.svg` | Subtle embossed sprig pattern for the envelope |
@@ -71,7 +71,7 @@ Regenerate everything from the source photos and SVG definitions:
 npm run assets
 ```
 
-This runs `generate-brand-assets.mjs`, optimizes the six `New-images` sources into 1500×1500 WebP (`optimize-new-images.mjs`), and rebuilds the OG cover. It writes generated SVG/WebP sources to `brand-assests/generated/` and deployed copies to `public/images/`. It never edits the original photos. The `ref-*` files are style references only and are not displayed on the site. See `MISSING_ASSETS.md` for optional high-resolution upgrades.
+This runs `generate-brand-assets.mjs`, copies the six `New-images` photographs into `public/images/` unchanged (`optimize-new-images.mjs`), and rebuilds the OG cover. It writes generated SVG assets to `brand-assests/generated/` and deployed copies to `public/images/`. The supplied originals are never edited, resized or re-encoded. The `ref-*` files are style references only and are not displayed on the site. See `MISSING_ASSETS.md` for optional high-resolution upgrades.
 
 ## Verification
 
@@ -87,7 +87,7 @@ Latest results:
 - **73/73 Playwright checks passed** — no horizontal overflow, no console errors, all tap targets at least 44px, all images loaded, interactive flower bursts working, scroll height 8.23 phone-heights, calendar/ICS links verified.
 - **Lighthouse mobile:** performance **99**, accessibility **100**, best practices **100**, SEO **100** (initial envelope load). LCP is **~0.8 s**, TBT **100 ms**, CLS **0.001**.
 - Production bundle: main **252.14 KB (78.74 KB gzip)**, site chunk **154.15 KB (48.96 KB gzip)**, CSS **51.88 KB (11.01 KB gzip)**.
-- Every content image is under 250 KB; the largest is `sunset-mandap.webp` at **173 KB**.
+- Every content image is under 250 KB; the largest is `sunset-mandap.jpg` at **129 KB**.
 
 Screenshots and machine-readable results are in `verification/` (`report.json`, `lighthouse.json`).
 

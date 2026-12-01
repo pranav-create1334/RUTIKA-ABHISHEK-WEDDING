@@ -48,8 +48,8 @@ export function Invitation() {
         <img
           src={wedding.images.kalashDecor}
           alt={c.altKalash}
-          width="1500"
-          height="1500"
+          width="506"
+          height="508"
           loading="lazy"
           decoding="async"
           className="h-full w-full object-cover object-[72%_62%] lg:object-center"

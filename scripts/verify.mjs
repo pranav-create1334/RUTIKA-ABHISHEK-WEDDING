@@ -125,7 +125,7 @@ try {
   check('Hero photo is full-bleed', archBox.width >= 380 && archBox.height >= 800, `${Math.round(archBox.width)}x${Math.round(archBox.height)}`);
   check(
     'Hero uses the new sunset mandap photo',
-    (await page.getByTestId('hero-arch').getAttribute('src'))?.includes('sunset-mandap.webp'),
+    (await page.getByTestId('hero-arch').getAttribute('src'))?.includes('sunset-mandap.jpg'),
   );
   check('AR monogram is in the fixed header', (await page.getByTestId('site-header').locator('svg').count()) >= 1);
   check('Interactive flower layer is present', (await page.getByTestId('flower-field').count()) === 1);
@@ -241,12 +241,12 @@ try {
     'hands-garland.webp',
     'maroon-pattern.webp',
     'temple-skyline.webp',
-    'sunset-mandap.webp',
-    'kalash-decor.webp',
-    'reception-stage.webp',
-    'ceremonial-feet.webp',
-    'jasmine-lamp.webp',
-    'rose-petals.webp',
+    'sunset-mandap.jpg',
+    'kalash-decor.jpg',
+    'reception-stage.jpg',
+    'ceremonial-feet.jpg',
+    'jasmine-lamp.jpg',
+    'rose-petals.jpg',
   ].map((name) => {
     const size = statSync(resolve('public/images', name)).size;
     return { name, kb: Math.round(size / 1024), ok: size < 250 * 1024 };

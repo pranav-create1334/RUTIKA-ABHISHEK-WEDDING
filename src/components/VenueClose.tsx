@@ -46,8 +46,8 @@ export function VenueClose() {
           <img
             src={wedding.images.jasmineLamp}
             alt={v.altLamp}
-            width="1500"
-            height="1500"
+            width="506"
+            height="508"
             loading="lazy"
             decoding="async"
             data-testid="venue-photo"
@@ -79,8 +79,8 @@ export function VenueClose() {
               src={wedding.images.jasmineLamp}
               alt=""
               aria-hidden="true"
-              width="1500"
-              height="1500"
+              width="506"
+              height="508"
               loading="lazy"
               decoding="async"
               className="h-[27svh] w-full rounded-t-[999px] object-cover object-[70%_62%]"
@@ -183,8 +183,8 @@ export function VenueClose() {
           <img
             src={wedding.images.rosePetals}
             alt={closing.alt}
-            width="1500"
-            height="1500"
+            width="506"
+            height="508"
             loading="lazy"
             decoding="async"
             data-testid="closing-photo"

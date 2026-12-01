@@ -6,18 +6,18 @@
 
 ### 1. Higher-resolution versions of the six new photographs
 
-The six images in `brand-assests/New-images/` are roughly **506–508 px square**. They have been upscaled to 1500 px and softened with grain/overlays, which holds up well on phones, but larger originals would make the hero, the Sacred Union arch and the venue lamp noticeably crisper on high-density desktop screens.
+The six images in `brand-assests/New-images/` are roughly **506–508 px square** and are deployed exactly as supplied, with no resizing, sharpening or re-encoding. They will naturally soften when stretched across large desktop backgrounds. For print or high-density 4K screens, larger camera originals are still the best upgrade.
 
 | Site placement | Current file | Suggested source |
 | --- | --- | --- |
-| Hero | `sunset-mandap.webp` | 2400 × 1600 or 2000 × 2000 |
-| Invitation | `kalash-decor.webp` | 2000 × 2000 |
-| Sacred Union | `ceremonial-feet.webp` | 2000 × 2500 portrait |
-| Celebrations | `reception-stage.webp` | 2400 × 1600 |
-| Venue | `jasmine-lamp.webp` | 2000 × 2000 |
-| Closing | `rose-petals.webp` | 2000 × 2000 |
+| Hero | `sunset-mandap.jpg` | 2400 × 1600 or 2000 × 2000 |
+| Invitation | `kalash-decor.jpg` | 2000 × 2000 |
+| Sacred Union | `ceremonial-feet.jpg` | 2000 × 2500 portrait |
+| Celebrations | `reception-stage.jpg` | 2400 × 1600 |
+| Venue | `jasmine-lamp.jpg` | 2000 × 2000 |
+| Closing | `rose-petals.jpg` | 2000 × 2000 |
 
-Keep the same filenames and run `npm run assets`; `scripts/optimize-new-images.mjs` will resize, sharpen and re-encode them automatically.
+Replace the matching source files in `brand-assests/New-images/` and run `npm run assets`; `scripts/optimize-new-images.mjs` copies them into `public/images/` unchanged.
 
 ### 2. Clean Ganesh line art (optional)
 

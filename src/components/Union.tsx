@@ -106,8 +106,8 @@ export function Union() {
                 <img
                   src={wedding.images.ceremonialFeet}
                   alt={c.alt}
-                  width="1500"
-                  height="1500"
+                  width="508"
+                  height="508"
                   loading="lazy"
                   decoding="async"
                   className="ken-burns aspect-[4/5] h-full w-full object-cover object-center"

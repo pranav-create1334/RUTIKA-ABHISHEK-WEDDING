@@ -43,8 +43,8 @@ export function Hero() {
           src={wedding.images.sunsetMandap}
           alt={c.alt}
           data-testid="hero-arch"
-          width="1500"
-          height="1500"
+          width="508"
+          height="508"
           fetchPriority="high"
           decoding="async"
           className="ken-burns h-full w-full object-cover object-[58%_54%] sm:object-center"
