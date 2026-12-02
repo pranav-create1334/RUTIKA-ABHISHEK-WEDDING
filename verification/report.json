@@ -40,7 +40,7 @@
     {
       "name": "Envelope sequence completes in 3–4.8s",
       "ok": true,
-      "detail": "3972ms"
+      "detail": "3977ms"
     },
     {
       "name": "Music starts after the envelope is tapped",
@@ -100,7 +100,7 @@
     {
       "name": "Hero photo is full-bleed",
       "ok": true,
-      "detail": "402x941"
+      "detail": "400x935"
     },
     {
       "name": "Hero uses the new sunset mandap photo",
@@ -120,7 +120,7 @@
     {
       "name": "Scroll is 6–11 phone heights",
       "ok": true,
-      "detail": "8.30 screens"
+      "detail": "8.35 screens"
     },
     {
       "name": "Invitation: bride parents",
@@ -195,7 +195,7 @@
     {
       "name": "Google link uses UTC + Asia/Kolkata",
       "ok": true,
-      "detail": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Haldi+%E2%80%94+Abhishek+%26+Rutika&dates=20261226T1030"
+      "detail": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Haldi+%E2%80%94+Aatharva+%26+Radhika&dates=20270102T103"
     },
     {
       "name": "Google link has venue",
