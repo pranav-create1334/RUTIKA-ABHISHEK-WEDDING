@@ -107,8 +107,8 @@ try {
   await page.screenshot({ path: resolve(shots, '01-hero-390.png') });
 
   const heroText = await page.getByTestId('hero').innerText();
-  check('Hero names visible', heroText.includes('Abhishek') && heroText.includes('Rutika'));
-  check('Hero date/place visible', heroText.toUpperCase().includes('27 · 12 · 2026 · BHUSAWAL'));
+  check('Hero names visible', heroText.includes('Aatharva') && heroText.includes('Radhika'));
+  check('Hero date/place visible', heroText.toUpperCase().includes('03 · 01 · 2027 · AHILYANAGAR'));
   check('Hero eyebrow visible', heroText.includes('TOGETHER · A BEAUTIFUL BEGINNING'));
   check('Great Vibes loaded', await page.evaluate(() => document.fonts.check('16px "Great Vibes"')));
   check('Alex Brush loaded', await page.evaluate(() => document.fonts.check('16px "Alex Brush"')));
@@ -138,10 +138,10 @@ try {
   await page.waitForTimeout(1200);
   await page.screenshot({ path: resolve(shots, '02-invitation-390.png') });
   const inviteText = await invitation.innerText();
-  check('Invitation: bride parents', inviteText.includes('daughter of Ashok & Vijaya Patil'));
-  check('Invitation: groom parents added', inviteText.includes('son of Rajendra & Priti Chaudhari'));
-  check('Invitation: hosts', inviteText.includes('Patil & Chaudhari'));
-  check('Invitation: date plates', inviteText.includes('DATE') && inviteText.includes('27') && inviteText.includes('DEC') && inviteText.includes('2026'));
+  check('Invitation: bride parents', inviteText.includes('daughter of Krushna & Kajal Mishra'));
+  check('Invitation: groom parents added', inviteText.includes('son of Sangharsh & Priti Thadi'));
+  check('Invitation: hosts', inviteText.includes('Mishra & Thadi'));
+  check('Invitation: date plates', inviteText.includes('DATE') && inviteText.includes('03') && inviteText.includes('JAN') && inviteText.includes('2027'));
   check('Invitation: decorative line', inviteText.includes('Shree Ganesh'));
   check('Invitation: parchment is visible', await invitation.locator('.parchment').first().isVisible());
 
@@ -158,8 +158,8 @@ try {
   await page.waitForTimeout(900);
   await page.screenshot({ path: resolve(shots, '03-celebrations-390.png') });
   const eventsText = (await celebrations.innerText()).toLowerCase();
-  check('Haldi date/time', eventsText.includes('saturday, 26 december 2026') && eventsText.includes('4:00 pm'));
-  check('Wedding date/time', eventsText.includes('sunday, 27 december 2026') && eventsText.includes('6:45 pm'));
+  check('Haldi date/time', eventsText.includes('saturday, 2 january 2027') && eventsText.includes('4:00 pm'));
+  check('Wedding date/time', eventsText.includes('sunday, 3 january 2027') && eventsText.includes('6:45 pm'));
   check('Pritibhoj time', eventsText.includes('6:00 pm to 11:00 pm'));
   check('Three event cards', (await page.locator('[data-testid^="event-"]').count()) === 3);
   check(
@@ -172,10 +172,10 @@ try {
   await page.getByTestId('calendar-sheet').waitFor();
   await page.screenshot({ path: resolve(shots, '04-calendar-390.png') });
   const href = await page.getByTestId('calendar-google').getAttribute('href');
-  check('Google link uses UTC + Asia/Kolkata', href.includes('20261226T103000Z') && href.includes('ctz=Asia%2FKolkata'), href.slice(0, 120));
+  check('Google link uses UTC + Asia/Kolkata', href.includes('20270102T103000Z') && href.includes('ctz=Asia%2FKolkata'), href.slice(0, 120));
   check(
     'Google link has venue',
-    new URLSearchParams(href.split('?')[1]).get('location') === 'Star Lawns, Bhusawal',
+    new URLSearchParams(href.split('?')[1]).get('location') === 'Adhav Patil Lawns, Ahilyanagar',
   );
 
   const [download] = await Promise.all([
@@ -183,9 +183,9 @@ try {
     page.getByTestId('calendar-ics').click(),
   ]);
   const ics = readFileSync(await download.path(), 'utf8');
-  check('ICS start time is 4 PM IST', ics.includes('DTSTART:20261226T103000Z'));
+  check('ICS start time is 4 PM IST', ics.includes('DTSTART:20270102T103000Z'));
   check('ICS has one-day reminder', ics.includes('TRIGGER:-P1D'));
-  check('ICS location', ics.includes('LOCATION:Star Lawns\\, Bhusawal'));
+  check('ICS location', ics.includes('LOCATION:Adhav Patil Lawns\\, Ahilyanagar'));
   check('ICS ends with VCALENDAR', ics.trimEnd().endsWith('END:VCALENDAR'));
   await page.getByTestId('calendar-close').click();
   await page.getByTestId('calendar-sheet').waitFor({ state: 'hidden' });
@@ -195,11 +195,11 @@ try {
   await page.waitForTimeout(900);
   await page.screenshot({ path: resolve(shots, '05-venue-390.png') });
   const venueText = await venue.innerText();
-  check('Venue name', venueText.includes('Star Lawns, Bhusawal'));
+  check('Venue name', venueText.includes('Adhav Patil Lawns, Ahilyanagar'));
   check('Closing line', venueText.includes("We can't wait to celebrate with you."));
   check(
     'Footer families',
-    venueText.toLowerCase().includes('with love, the patil & chaudhari families'),
+    venueText.toLowerCase().includes('with love, the mishra & thadi families'),
   );
   check('Maps link', (await page.getByTestId('view-location').getAttribute('href')).includes('google.com/maps'));
   check('Venue photo loaded', await venue.getByTestId('venue-photo').evaluate((img) => img.complete && img.naturalWidth > 0));
@@ -210,7 +210,7 @@ try {
   await page.waitForTimeout(900);
   await page.screenshot({ path: resolve(shots, '06-closing-390.png') });
   check('Closing photo loaded', await closing.getByTestId('closing-photo').evaluate((img) => img.complete && img.naturalWidth > 0));
-  check('Closing names visible', (await closing.innerText()).includes('Abhishek & Rutika'));
+  check('Closing names visible', (await closing.innerText()).includes('Aatharva & Radhika'));
   check('Hero petals count is 6 after opening', (await page.locator('.petal').count()) === 6);
 
   const overflow = await page.evaluate(() => ({
@@ -255,7 +255,7 @@ try {
 
   const ogTitle = await page.locator('meta[property="og:title"]').getAttribute('content');
   const ogImage = await page.locator('meta[property="og:image"]').getAttribute('content');
-  check('OG title has names and date', ogTitle.includes('Abhishek & Rutika') && ogTitle.includes('27 December 2026'));
+  check('OG title has names and date', ogTitle.includes('Aatharva & Radhika') && ogTitle.includes('3 January 2027'));
   check('OG cover configured', ogImage.endsWith('/images/og-cover.webp'));
 
   await context.close();
