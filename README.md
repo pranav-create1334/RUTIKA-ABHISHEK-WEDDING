@@ -1,4 +1,4 @@
-# Abhishek & Rutika — wedding invitation
+# Aatharva & Radhika — wedding invitation
 
 A seven-section, English-only wedding invitation built with React, Vite, Tailwind CSS and Framer Motion. Deep maroon, cream parchment and antique gold; six supplied photographs carry the design, led by a custom **AR** botanical monogram and a screen-wide Indian-flower interaction layer. No backend.
 
@@ -16,7 +16,7 @@ npm run preview  # serve the production build
 All visible copy, names, dates, links and image paths live in `src/data/wedding.ts`. Components render config values only.
 
 - `pritibhojDate` — the **single value** that moves the Pritibhoj (Dinner). The displayed day and both calendar links follow it.
-- `family.groomParents` — currently `Rajendra & Priti Chaudhari`.
+- `family.groomParents` — currently `Sangharsh & Priti Thadi`.
 - `rsvp.number` — empty by default, so the WhatsApp button is hidden. Add a number to show it; the prefilled message is in `copy.rsvp.message`.
 - `audio.src` — `/audio/kudmayi.mp3`. The song starts when the envelope is tapped and is controlled by the music button (bottom-right on phones, right edge on desktop). To use a different track, replace `public/audio/kudmayi.mp3` (same name = no code change) and run `npm run build`.
 - `venue.mapsUrl` — Google Maps link used by **View Location**.
@@ -26,18 +26,18 @@ All visible copy, names, dates, links and image paths live in `src/data/wedding.
 
 | Event | Date | Time |
 | --- | --- | --- |
-| Haldi | Saturday, 26 December 2026 | 4:00 PM |
-| Wedding | Sunday, 27 December 2026 | 6:45 PM |
-| Pritibhoj (Dinner) | 27 December 2026 | 6:00 PM – 11:00 PM |
+| Haldi | Saturday, 2 January 2027 | 4:00 PM |
+| Wedding | Sunday, 3 January 2027 | 6:45 PM |
+| Pritibhoj (Dinner) | 3 January 2027 | 6:00 PM – 11:00 PM |
 
-The invitation is extended by the **Patil & Chaudhari** families. Groom: **Abhishek Chaudhari**. Bride: **Rutika Patil**.
+The invitation is extended by the **Mishra & Thadi** families. Groom: **Aatharva Thadi**. Bride: **Radhika Mishra**.
 
 Calendar links are generated in `src/lib/calendar.ts`. Google Calendar and `.ics` links use the correct UTC conversion from `Asia/Kolkata` and a one-day reminder.
 
 ## Art direction
 
 - **Palette:** maroon `#6E0F2E`, dark maroon `#4A0A20`, cream `#F6E7C8`, ivory `#FBF3E2`, gold `#C9A24B`, charcoal `#3A2326`, rose `#E7B7B0` (tiny accents only).
-- **Type:** Alex Brush for the couple’s names (a clear capital **A** in “Abhishek”), Great Vibes for decorative script, Cormorant Garamond for headings and wide-tracked labels, Jost for body copy. Gold is used for rules and ornaments, not body text.
+- **Type:** Alex Brush for the couple’s names (a clear capital **A** in “Aatharva”), Great Vibes for decorative script, Cormorant Garamond for headings and wide-tracked labels, Jost for body copy. Gold is used for rules and ornaments, not body text.
 - **Monogram:** a custom inline-SVG **AR** in high-contrast serif italic, threaded with a gold botanical sprig and a small butterfly. It appears in the fixed header, envelope seal, invitation seal, union medallion, closing screen, footer and favicon.
 - **Photographs:** all six supplied images have a specific job — the sunset mandap is the full-bleed hero; the kalash and banana-leaf decor sits behind the invitation parchment; the ceremonial feet fill the gold arch in the new Sacred Union section; the reception stage is the Celebrations backdrop; the jasmine-and-brass lamp anchors the venue screen and its mobile image window; rose petals and diyas close the page.
 - **Desktop:** the site is a full-width composition, not a centred 430px phone column. The hero uses a cinematic image with left-aligned type, the celebration cards form a three-column row, and the venue/closing screens use the full viewport.
