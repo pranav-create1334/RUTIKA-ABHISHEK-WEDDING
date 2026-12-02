@@ -27,11 +27,11 @@ The invitation includes a minimal inline Ganesh mark above “Shree Ganesh”. T
 - **Target size:** 1024 × 1024 px PNG or SVG, transparent background.
 - **Prompt:** “Minimal single-line Ganesh icon, elegant continuous gold line art, symmetrical, centred, no text, no background, no shading, premium wedding stationery style, 1024 × 1024, transparent PNG.”
 
-### 3. Star Lawns venue photograph (optional)
+### 3. Adhav Patil Lawns venue photograph (optional)
 
-The venue screen now uses the supplied jasmine-and-brass-lamp photograph. A real photograph of Star Lawns would make the venue section more personal, but it is not required.
+The venue screen now uses the supplied jasmine-and-brass-lamp photograph. A real photograph of the venue would make the venue section more personal, but it is not required.
 
-- **Placement:** behind or beside the “Star Lawns, Bhusawal” parchment panel.
+- **Placement:** behind or beside the “Adhav Patil Lawns, Ahilyanagar” parchment panel.
 - **Target size:** 1600 × 1000 px, landscape.
 - **Prompt:** “Warm evening photograph of an elegant Indian wedding lawn venue, cream and peach drapes, flower-lined aisle, soft golden festoon lighting, pavilion in the background, no people, no text, editorial wedding photography, 1600 × 1000.”
 
