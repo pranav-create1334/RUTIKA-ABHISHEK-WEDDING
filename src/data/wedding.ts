@@ -5,41 +5,41 @@
  */
 
 /** Change this one value to move the Pritibhoj (Dinner) to another day. */
-const pritibhojDate = '2026-12-27';
+const pritibhojDate = '2027-01-03';
 
 const names = {
-  groom: 'Abhishek Chaudhari',
-  bride: 'Rutika Patil',
-  groomFirst: 'Abhishek',
-  brideFirst: 'Rutika',
-  couple: 'Abhishek & Rutika',
+  groom: 'Aatharva Thadi',
+  bride: 'Radhika Mishra',
+  groomFirst: 'Aatharva',
+  brideFirst: 'Radhika',
+  couple: 'Aatharva & Radhika',
   monogram: 'AR',
 } as const;
 
 const family = {
   /** The invitation is extended by the bride's parents. */
-  invitedBy: 'Patil & Chaudhari',
-  brideParents: 'Ashok & Vijaya Patil',
+  invitedBy: 'Mishra & Thadi',
+  brideParents: 'Krushna & Kajal Mishra',
   /** Editable groom's-parent placeholder. */
-  groomParents: 'Rajendra & Priti Chaudhari',
-  closingFamilies: 'Patil & Chaudhari',
+  groomParents: 'Sangharsh & Priti Thadi',
+  closingFamilies: 'Mishra & Thadi',
 } as const;
 
 const venue = {
-  name: 'Star Lawns, Bhusawal',
-  city: 'Bhusawal',
-  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Star%20Lawns%2C%20Bhusawal',
+  name: 'Adhav Patil Lawns, Ahilyanagar',
+  city: 'Ahilyanagar',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Adhav%20Patil%20Lawns%2C%20Ahilyanagar',
 } as const;
 
 const date = {
-  display: '27 · 12 · 2026',
-  day: '27',
-  month: 'DEC',
-  year: '2026',
-  line: '27 · 12 · 2026 · Bhusawal',
+  display: '03 · 01 · 2027',
+  day: '03',
+  month: 'JAN',
+  year: '2027',
+  line: '03 · 01 · 2027 · Ahilyanagar',
 } as const;
 
-/** Formats a date-only value as e.g. "Sunday, 27 December 2026". */
+/** Formats a date-only value as e.g. "Sunday, 3 January 2027". */
 function longDate(isoDate: string): string {
   return new Intl.DateTimeFormat('en-GB', {
     weekday: 'long',
@@ -67,19 +67,19 @@ const events: WeddingEvent[] = [
   {
     id: 'haldi',
     name: 'Haldi',
-    when: 'Saturday, 26 December 2026',
+    when: 'Saturday, 2 January 2027',
     time: '4:00 PM',
-    start: '2026-12-26T16:00:00+05:30',
-    end: '2026-12-26T18:00:00+05:30',
+    start: '2027-01-02T16:00:00+05:30',
+    end: '2027-01-02T18:00:00+05:30',
     icon: 'turmeric',
   },
   {
     id: 'wedding',
     name: 'Wedding',
-    when: 'Sunday, 27 December 2026',
+    when: 'Sunday, 3 January 2027',
     time: '6:45 PM',
-    start: '2026-12-27T18:45:00+05:30',
-    end: '2026-12-27T20:45:00+05:30',
+    start: '2027-01-03T18:45:00+05:30',
+    end: '2027-01-03T20:45:00+05:30',
     icon: 'kalash',
   },
   {
@@ -131,7 +131,7 @@ const copy = {
       'As two families become one, we invite you to witness the vows that begin forever.',
     when: `${events[1].when} · ${events[1].time}`,
     where: venue.name,
-    caption: 'The mandap · Star Lawns, Bhusawal',
+    caption: 'The mandap · Adhav Patil Lawns, Ahilyanagar',
     imageLabel: 'THE MANDAP',
     imageIndex: '01',
     alt: 'The bride’s jewelled feet and the groom’s bare feet beside a brass lamp and a rangoli',
@@ -181,7 +181,7 @@ const copy = {
   venue: {
     eyebrow: 'THE VENUE',
     name: venue.name,
-    region: 'Bhusawal · Maharashtra',
+    region: 'Ahilyanagar · Maharashtra',
     button: 'View Location',
     closingEyebrow: 'SEE YOU THERE',
     closing: "We can't wait to celebrate with you.",
@@ -200,7 +200,7 @@ const copy = {
   },
   rsvp: {
     label: 'RSVP on WhatsApp',
-    message: `Hello! We're delighted to celebrate the wedding of ${names.bride} and ${names.groom} on 27 December 2026 at ${venue.name}. Looking forward to it!`,
+    message: `Hello! We're delighted to celebrate the wedding of ${names.bride} and ${names.groom} on 3 January 2027 at ${venue.name}. Looking forward to it!`,
   },
   credit: {
     prefix: 'Designed with',
