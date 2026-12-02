@@ -2,7 +2,7 @@ import { wedding, type WeddingEvent } from '../data/wedding';
 
 const { copy, venue, timezone } = wedding;
 
-/** `2026-12-26T16:00:00+05:30` -> `20261226T103000Z` */
+/** `2027-01-02T16:00:00+05:30` -> `20270102T103000Z` */
 function utcStamp(iso: string): string {
   return new Date(iso)
     .toISOString()
@@ -57,11 +57,11 @@ export function buildIcs(event: WeddingEvent): string {
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Abhishek Rutika//Wedding Invitation//EN',
+    'PRODID:-//Aatharva Radhika//Wedding Invitation//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',
-    `UID:${event.id}-2026@abhishek-rutika.invalid`,
+    `UID:${event.id}-2027@aatharva-radhika.invalid`,
     `DTSTAMP:${utcStamp(new Date().toISOString())}`,
     `DTSTART:${utcStamp(event.start)}`,
     `DTEND:${utcStamp(event.end)}`,
@@ -84,7 +84,7 @@ export function downloadIcs(event: WeddingEvent): void {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = `${event.id}-2026.ics`;
+  link.download = `${event.id}-2027.ics`;
   document.body.appendChild(link);
   link.click();
   link.remove();
