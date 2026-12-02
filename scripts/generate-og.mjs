@@ -59,10 +59,10 @@ const html = `<!doctype html>
     <div>
       <div class="seal">AR</div>
       <div class="eyebrow">THE WEDDING OF</div>
-      <div class="names">Abhishek<br>&amp; Rutika</div>
+      <div class="names">Aatharva<br>&amp; Radhika</div>
       <div class="rule"></div>
-      <div class="date">27 · 12 · 2026</div>
-      <div class="venue">STAR LAWNS, BHUSAWAL</div>
+      <div class="date">03 · 01 · 2027</div>
+      <div class="venue">ADHAV PATIL LAWNS, AHILYANAGAR</div>
     </div>
   </div>
   <div class="monogram">AR</div>
