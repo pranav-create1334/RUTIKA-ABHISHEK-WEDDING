@@ -150,7 +150,7 @@ export function Hero() {
       <div className="pointer-events-none absolute bottom-28 right-24 z-10 hidden flex-col items-center gap-4 text-cream/80 lg:flex">
         <span className="h-16 w-px bg-gradient-to-b from-transparent to-gold/70" aria-hidden="true" />
         <span className="caps [writing-mode:vertical-rl] text-[10px] font-semibold tracking-[0.32em]">
-          27 · 12 · 2026
+          {wedding.date.display}
         </span>
         <span className="h-16 w-px bg-gradient-to-t from-transparent to-gold/70" aria-hidden="true" />
       </div>
